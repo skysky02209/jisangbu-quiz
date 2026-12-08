@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6690">
+<meta name="color-scheme" content="light dark">
+<title>지상부환경관리 기말 대비</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌡️</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<script>try{var t=localStorage.getItem('jb_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{--g:#2f6690;--g2:#3a7ca5;--gl:#e7f0f7;--gb:#c5dbea;--bg:#f5f7f9;--card:#fff;--ink:#1b2631;--sub:#5d6b78;--line:#e1e7ec;--red:#d84343;--redl:#fdecec;--ok:#1a7f37;--okl:#e6f4ea;--gold:#d99a00;--shadow:0 2px 10px rgba(20,40,60,.07)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--g:#7fb2ee;--g2:#9cc4f2;--gl:#1c2834;--gb:#2a3e52;--bg:#10151a;--card:#192129;--ink:#e5edf4;--sub:#98a8b6;--line:#26323d;--red:#ef6b6b;--redl:#3a2222;--ok:#5cc97a;--okl:#18301f;--gold:#f2c14e;--shadow:none}}
+:root[data-theme="dark"]{--g:#7fb2ee;--g2:#9cc4f2;--gl:#1c2834;--gb:#2a3e52;--bg:#10151a;--card:#192129;--ink:#e5edf4;--sub:#98a8b6;--line:#26323d;--red:#ef6b6b;--redl:#3a2222;--ok:#5cc97a;--okl:#18301f;--gold:#f2c14e;--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.brand{font-weight:800;font-size:18px;text-decoration:none}
+.top-r{display:flex;gap:8px;align-items:center}
+.pill{font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--sub);text-decoration:none}
+.icon-btn{border:0;background:transparent;font-size:20px;padding:4px}
+main{max-width:640px;margin:0 auto;padding:4px 16px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.hero h1{font-size:22px;margin:4px 0 6px}
+.muted{color:var(--sub);font-size:13px}
+.warn{background:var(--redl);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.warn h3{margin:0 0 6px;font-size:15px;color:var(--red)}
+.warn ul{margin:0;padding-left:18px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 12px;text-align:left;font-weight:700}
+.btn small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:2px}
+.btn.primary{background:var(--g);border-color:var(--g);color:#fff}
+.btn.primary small{color:rgba(255,255,255,.85)}
+:root[data-theme="dark"] .btn.primary{color:#0f1720}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--g);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);font-weight:700}
+.qtext{font-size:17px;font-weight:700;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
+.opt b{color:var(--sub);margin-right:6px}
+.opt.ok{border-color:var(--ok);background:var(--okl)}
+.opt.ng{border-color:var(--red);background:var(--redl)}
+.opt:disabled{cursor:default}
+.exp{border-radius:12px;padding:12px 14px;margin-top:6px;font-size:14px}
+.exp.ok{background:var(--okl)}.exp.ng{background:var(--redl)}
+.exp strong{display:block;margin-bottom:2px}
+.next{width:100%;margin-top:12px}
+.score{font-size:44px;font-weight:800;color:var(--g);text-align:center;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.doc h3{font-size:16px;margin:4px 0 8px;color:var(--g)}
+.doc ul{padding-left:18px;margin:0}
+.doc li{margin:5px 0;font-size:14px}
+.doc b{color:var(--red)}
+.doc .red{color:var(--red);font-weight:800}
+.doc .x{color:var(--sub);text-decoration:line-through}
+.doc .note{color:var(--sub);font-size:12.5px}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{background:var(--gl)}
+.wk{margin-bottom:6px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none;padding:4px 0}
+.tabbar a span{display:block;font-size:20px;line-height:1.2}
+.tabbar a.on{color:var(--g)}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">🌡️ 지상부 기말</a>
+  <div class="top-r">
+    <a class="pill" href="../">중간고사 앱</a>
+    <button class="icon-btn" id="themeBtn" aria-label="다크 모드 전환">🌙</button>
+  </div>
+</header>
+<main id="app"></main>
+<nav class="tabbar">
+  <a href="#home" data-t="home"><span>🧩</span>퀴즈</a>
+  <a href="#wrong" data-t="wrong"><span>❌</span>오답</a>
+  <a href="#notes" data-t="notes"><span>✍️</span>교수님 필기</a>
+  <a href="#summ" data-t="summ"><span>📚</span>요약</a>
+  <a href="#calc" data-t="calc"><span>🧮</span>계산</a>
+</nav>
+<script>
+const D={"excl": "<div class=\"box warn\">\n<b>시험에 안 나온다고 표시된 것 (공부 안 해도 됨)<\/b>\n<ul>\n<li>12주차 수직농장 냉방부하 <b>수식<\/b>(Qc = QL+QW+QE+QV, 벽 관류열 계산 3가지) — 「수식은 시험 x」, 빨간 X 표시. <span class=\"note\">단, 퀴즈의 E = Q/COP 계산(답 2)은 알아두기<\/span><\/li>\n<li>13주차 <b>유동 균일화<\/b>(수직농장 상·하단 온도차 3~5℃, 급기구 위치 등) — 빨간 X + 「시험에 안 나옴」<\/li>\n<li>14주차 <b>일사량계 두 번째 장<\/b>(열전대형 300~3,000nm / 광전지형 300~1,100nm 세부) — 「시험에 안나옴」<\/li>\n<\/ul>\n<\/div>\n\n", "notes": "\n\n<div class=\"wk\"><h3>10주차 · 온실 내 온습도 환경<\/h3>\n<ul>\n<li><span class=\"red\">★<\/span> 온실 외피복재는 실내 공기보다 차갑고, <b>난방할 경우 온도차 10~15℃<\/b> → 피복재 안쪽 공기가 식어 내려오며 <b>횡단적 대류<\/b>가 생김<\/li>\n<li><span class=\"red\">★<\/span> 실내 온도는 <b>창문·출입문 위치, 난방시설 배치<\/b>에 따라 달라짐 (퀴즈 10-1 정답)<\/li>\n<li><span class=\"red\">★<\/span> <b>탄수화물 과잉 증상<\/b>: 낮에 만든 광합성 산물이 <b>야간 저온<\/b> 때문에 다른 기관으로 전류되지 못함 → 잎 진녹색, 엽육 두꺼워짐<\/li>\n<li><span class=\"red\">★<\/span> 총광합성속도·순광합성속도·호흡속도 그래프(그림 4-29): 총광합성은 30℃ 이후 정체·감소, 호흡은 더 높은 온도(약 40℃)까지 증가<\/li>\n<li><span class=\"red\">★<\/span> 온도·CO₂·엽면적지수와 군락광합성: <b>25℃ 이상<\/b>에서 증가 둔화, CO₂·엽면적지수도 <b>일정 수준 이상이면 둔화<\/b> / 온도·광도·CO₂ 복합 관계(그림 4-31)<\/li>\n<li><span class=\"red\">★<\/span> 전류(translocation) = 광합성 산물의 <b>상하방향<\/b> 이동 / 공급부(source) = 잎, 수용부(sink) = 과실·뿌리·괴경 「소스 · 싱크」<\/li>\n<li><span class=\"red\">★<\/span> 과채류 합리적 온도관리: 20~25℃로 <b>광합성 촉진<\/b> → <b>일몰 후 4~5시간<\/b> 작물별 최적 <b>전류 온도<\/b>로 관리<\/li>\n<li><span class=\"red\">★<\/span> 고온에서는 <b>빠른 생장과 발달 속도<\/b>로 재배기간이 단축되는 장점<\/li>\n<li><span class=\"red\">★<\/span> <b>저온신장성 흑종호박<\/b>과 접목하면 실생묘보다 생장 촉진(오이) / <b>근권부 온도 상승<\/b> → 장미 신초 발생 촉진<\/li>\n<li><span class=\"red\">★<\/span> 단기 온도 하강: <b>작물에 피해를 주지 않는<\/b> 온도 하강 범위와 처리기간이 중요<\/li>\n<li>합리적 온도관리 모델 그래프 「근채·엽채는 가운데 삭제, 과채는 따라 하면 됨」<\/li>\n<li><span class=\"red\">★<\/span> 습도는 작물의 <b>생육, 증산작용, 양수분 이동, 병해충 밀도<\/b>와 연관 / 습도 변화 요인 = <b>대기온도, 증산량, 환기수준<\/b> / 극단적으로 낮거나 높은 습도는 문제<\/li>\n<li><span class=\"red\">★<\/span> 증산은 잎과 대기 사이의 <b>수증기압포차(VPD)에 비례<\/b>해 증가<\/li>\n<li><span class=\"red\">★<\/span> <b>고습도(VPD 0.2kPa)<\/b>: 증산속도 크게 저하 → 수분 상승 흐름 감소 → <b>이동성 낮은 Ca 흡수 부족<\/b><\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>11주차 · 온실의 보온과 냉난방<\/h3>\n<ul>\n<li><span class=\"red\">★<\/span> 보온비 = 바닥면적 ÷ 표면적, <b>1,000m²까지 면적이 커질수록 보온비도 정비례<\/b>해 증가<\/li>\n<li><span class=\"red\">★<\/span> 2중 고정피복: 1층 커튼보다 <b>기밀성이 뛰어나<\/b> 보온효과 높음, <b>개폐 장치·노력 불필요<\/b>, 단 <b>광선투과량 감소<\/b>(★ 표시)<\/li>\n<li><span class=\"red\">★<\/span> 2층 커튼 보온 효과 표(동그라미 친 것): 위 PE·아래 PE <b>28%<\/b>, 위 PE·아래 AL 52%, 위 AL·아래 PE 65%, 위 AL·아래 AL 61%, <b>위 AL·아래 AL/H 72%(표에서 최고)<\/b> / 위 커튼이 PE면 평균 40.2%, <b>AL(반사필름)이면 평균 65.6%<\/b> → 상부 커튼은 <b>반사필름<\/b>, 하부는 PE·PVC·EVA·부직포가 실용적<\/li>\n<li><span class=\"red\">★<\/span> 외면피복 = 보온 효과 크지만 <b>노동력<\/b>이 많이 듦 (퀴즈 11-1)<\/li>\n<li>연료별 발열량 표에서 경유 단위(L)에 표시<\/li>\n<li>강제환기 그림 옆 「안 좋은 온실」<\/li>\n<li>패드앤팬법 「팬이 필요함, 증발한 수증기를 밖으로 내보내는 역할」<\/li>\n<li>세무냉방법 「식물한테 도달하기 전에 증발시켜서 냉방하는 것, 잎 위에 도달하면 병 걸림, 원수에 석회가 나오면 분무 구멍을 크게」<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>12주차 · 수직농장 내 온습도 환경<\/h3>\n<ul>\n<li><span class=\"red\">★<\/span> 인공광 수직농장은 <b>냉방부하 > 난방부하<\/b> / 야간에도 식물의 <b>호흡 억제<\/b>를 위해 냉방 필요<\/li>\n<li><span class=\"red\">★<\/span> 압축식 냉동기 구성: 응축기(고온·고압, 실외로 열 방출) ↔ 증발기(저온·저압, 냉방) / 그림의 <b>몰리에르 선도<\/b>에 동그라미 「=습공기선도」<\/li>\n<li><span class=\"red\">★<\/span> 흡수식 냉동기: 물을 잘 흡수하는 <b>리튬브로마이드(LiBr)<\/b> 수용액, 물이 5℃ 근처에서 증발<\/li>\n<li><span class=\"red\">★<\/span> 히트펌프: <b>실외기<\/b>에 열교환기와 <b>냉매 압축기<\/b>, 실외기 열원은 공기열이 보편적<\/li>\n<li><span class=\"red\">★<\/span> <b>전기 보일러는 1kW로 1kW 이상 열을 못 냄 → 보일러 대신 히트펌프<\/b>가 바람직(★ 표시)<\/li>\n<li><span class=\"red\">★<\/span> 공기조화기 = <b>AHU(중앙식)<\/b>와 <b>패키지형<\/b> / 수직농장 <b>탄산시비<\/b>는 송풍기 출구단에 CO₂ 라인 연결<\/li>\n<li><span class=\"red\">★<\/span> 냉방부하 슬라이드: 관류열 계산 부분 X 표시 「수식은 시험 x」, 퀴즈엔 <b>Ec = Q/COP<\/b> 크게 씀<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>13주차 · 이산화탄소와 기류 환경<\/h3>\n<ul>\n<li><span class=\"red\">★<\/span> CO₂ 농도 단위 = <b>ppm, μmol·mol⁻¹<\/b><\/li>\n<li><span class=\"red\">★<\/span> CO₂ 시비로 <b>수량 약 20% 증대<\/b> 「CO₂를 2배 농도로 주니까 수확량 20% 높게 생산, 과채류에 주로 사용」<\/li>\n<li>「CO₂ 시비는 큰 온실에서 해야 이득, 작은 온실은 하나 마나」 / 「CO₂는 밑(바닥)에 많은데 식물은 위로 크니 위로 올릴 방법을 찾아야 함」<\/li>\n<li><span class=\"red\">★<\/span> CO₂ 농도 측정은 <b>적외선가스분석법<\/b>(빨간 글씨) / CO₂ 시비 그래프에 동그라미, 생장기간 <b>5~10% 단축<\/b><\/li>\n<li>시비 적정농도 그래프 「잊으면 안 됨: 남들보다 몇 kg 따고 싶은지를 정하라」, 「그래프 거꾸로 읽기」 (목표 수량 → 필요한 CO₂ 농도)<\/li>\n<li>「촉매식 이산화탄소기: 고농도로 못 올림」<\/li>\n<li class=\"x\">유동 균일화 — 「시험에 안 나옴」<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>14주차 · 지상부 환경 측정 센서<\/h3>\n<ul>\n<li><span class=\"red\">★<\/span> 농업용 광센서 = <b>일사량 센서, 광양자 센서, 조도 센서<\/b> / 수직농장 = 조도·일사량·광합성유효광량자 센서·<b>분광복사계<\/b><\/li>\n<li>「조도계는 농업에서 안 썼으면 좋겠다(교수님)」 → lux는 <b>사람 눈 기준<\/b>이라 광합성 분석에 부정확<\/li>\n<li><span class=\"red\">★<\/span> 일사량계 = <b>pyranometer<\/b>(300~3,000nm, W/m²) / 광양자 센서 「빛을 맞아 흐른 전류의 힘으로 측정」, 「사용하면 좋음, 스마트팜 크게 지으면 꼭 필요」<\/li>\n<li><span class=\"red\">★<\/span> <b>분광복사계(spectroradiometer)<\/b> = 파장별 광에너지 측정, 주로 <b>광원의 광질 특성<\/b> 분석 「+ 피복재」<\/li>\n<li><span class=\"red\">★<\/span> 온도 측정 방법 = <b>저항 · 열기전력 · 복사<\/b> / 서미스터 「열에 민감한 저항이 바뀐다」 / 측온저항체 「농업에서 제일 많이 사용함」<\/li>\n<li><span class=\"red\">★<\/span> 온도센서는 밀폐 상자에 넣어 <b>직사광선에 가열되는 것 방지<\/b>, <b>백엽상<\/b>에 팬·필터<\/li>\n<li><span class=\"red\">★<\/span> 복사온도계 = 모든 물체는 <b>절대온도의 4제곱에 비례<\/b>해 복사에너지 방출 → 표면온도 측정(적외선 온도계, 비접촉)<\/li>\n<li><span class=\"red\">★<\/span> 건습구 온도계는 <b>밀폐된 상자(백엽상)<\/b>에 넣어 설치 → <b>직사광선 가열 방지<\/b>, 미스트에 젖는 것 방지<\/li>\n<li>고분자 습도센서 「합성수지 = 플라스틱」<\/li>\n<li><span class=\"red\">★<\/span> 농업용 풍속계 = <b>회전형 풍속계<\/b>와 <b>열선 풍속계<\/b><\/li>\n<\/ul><\/div>\n\n", "summ": "\n\n<div class=\"wk\"><h3>9주차 · 공기 물성치와 습공기선도<\/h3>\n<table>\n<tr><th style=\"width:22%\">용어<\/th><th>뜻<\/th><\/tr>\n<tr><td>비열<\/td><td>질량 <b>1kg<\/b>을 1℃ 올리는 열량 (kcal/kg·℃), Q = c·m·Δt<\/td><\/tr>\n<tr><td>체적열용량<\/td><td>체적 <b>1m³<\/b>를 1℃ 올리는 열량, 실내 공기 냉난방 계산에 사용<\/td><\/tr>\n<tr><td>현열 / 잠열<\/td><td>현열 = <b>온도 변화<\/b>를 일으키는 열 / 잠열 = 온도 변화 없이 <b>상변화<\/b>(증발 등)만 일으키는 열<\/td><\/tr>\n<tr><td>절대온도<\/td><td>K = 273 + ℃<\/td><\/tr>\n<tr><td>건구 / 습구온도<\/td><td>건구 = 건조한 온도계(현열 온도) / 습구 = 젖은 심지, 증발냉각 고려, 풍속 <b>3m/s 이상<\/b> 필요<\/td><\/tr>\n<tr><td>포화온도<\/td><td>건구 = 습구, 상대습도 100%<\/td><\/tr>\n<tr><td>노점온도<\/td><td>표면을 식혀 <b>결로가 생기는<\/b> 온도(이슬점)<\/td><\/tr>\n<tr><td>VPD(수증기압포차)<\/td><td>포화수증기압 − 실제 수증기압, 0이면 포화, 클수록 건조 / 적정 <b>0.5~1.2 kPa<\/b><\/td><\/tr>\n<tr><td>절대습도<\/td><td>건조공기 1kg에 대한 수증기 질량 (kg/kg')<\/td><\/tr>\n<tr><td>상대습도<\/td><td>실제 수증기압 ÷ 포화수증기압, <b>온도 오르면 상대습도 내려감<\/b><\/td><\/tr>\n<tr><td>비엔탈피<\/td><td>건조공기 단위 질량당 총열량(현열 + 잠열)<\/td><\/tr>\n<\/table>\n<ul>\n<li>습공기선도 = <b>두 가지 물성치만 알면<\/b> 나머지를 다 구하는 도표 / 건구온도는 맨 아래, 상대습도는 곡선, 엔탈피는 습구온도선과 거의 평행<\/li>\n<li>상태 변화: <b>난방<\/b> = 수분량 일정, 온도↑ 상대습도↓ (냉방은 역순) / <b>가습<\/b> = 같은 온도에서 절대·상대습도↑ / <b>난방+가습<\/b> = 온도·상대습도↑ / <b>증발냉각<\/b> = 온도↓ 습도↑, 총열량 그대로라 <b>단열변화<\/b><\/li>\n<li>몰리에르 선도 = 유럽식 표현, 습공기선도와 표현만 다르고 내용은 같음<\/li>\n<li>열수지(에너지 수지) = 온실 안팎 에너지 출입 / 야간에 난방하면 지중으로 열 손실<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>10주차 · 온실 내 온습도 환경<\/h3>\n<ul>\n<li>온실 온도 특성 4가지: ① 기온의 일변화(오후 2시경부터 하강) ② <b>일교차가 큼<\/b>(온실 약 50℃ vs 노지 20℃) ③ 위치별 분포 불균일 ④ <b>지온은 외부보다 높음<\/b>(10cm 실내 19℃ vs 실외 6℃)<\/li>\n<li>당의 이용 3가지: 생장 / 호흡 / 전분 저장<\/li>\n<li>전류: 낮에 2/3, 나머지 1/3은 <b>일몰 후 4~5시간<\/b> / 가장 큰 요인 = <b>수용부 온도<\/b> / 수확지수 = 이용부위 비율<\/li>\n<li>발달 속도 = 1 ÷ 소요일수 (토마토 40일 → 0.025/day)<\/li>\n<li>적정 지온 <b>15~20℃<\/b>(최저 13, 최고 25), 30℃ 이상이면 뿌리 호흡↑<\/li>\n<li>DIF = 주간 평균 − 야간 평균, <b>(+)DIF → 초장 길어짐, (−)DIF → 짧아짐<\/b>, 공정육묘·분화에 이용<\/li>\n<li>합리적 온도관리: 일출 = 조기가온(광합성 촉진·결로 방지) / 주간 = 환기·냉방 / 일몰 = 전류 촉진 / 야간 = 호흡 억제<\/li>\n<li>VPD: 적정 <b>0.5~1.2kPa<\/b> / 0.4 이하 = 고습 장해·병해 / 1.4 이상 = 과도한 증산<\/li>\n<li>고습도: 증산↓, <b>Ca 흡수 부족<\/b>, 꽃가루 방출 불량, 곰팡이 병, 열과 / 저습도: 기공 닫힘 → CO₂ 흡수↓ 광합성↓, Fog 시스템 이용<\/li>\n<li>Ca 결핍 = 토마토 <b>배꼽썩음과<\/b>, 엽채류 <b>잎끝마름(팁번)<\/b> / Ca는 이동성 낮고 물관 따라 이동, 재이동 안 함<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>11주차 · 온실의 보온과 냉난방<\/h3>\n<ul>\n<li>보온력 증진 방안: 보온비 증대 · 2중 고정피복 · 보온커튼 · 외면피복 · 방풍벽 · 단열층·멀칭 · 자연에너지<\/li>\n<li>방풍벽: 겨울 <b>북서쪽<\/b>, 높이 4~5m / 단열: 스티로폼·짚을 지하 50cm / 자연에너지: <b>축열물주머니<\/b>, 지중축열, <b>수막하우스<\/b>(지하수 10℃ 이상)<\/li>\n<li>난방부하 = 실외로 빠져나가는 열 중 <b>난방설비로 채워야 하는 열량<\/b> / 최대난방부하 = 가장 추운 시간대 / 연료소비량 = Q ÷ (발열량 × 열이용효율)<\/li>\n<\/ul>\n<table>\n<tr><th>난방 방식<\/th><th>장점<\/th><th>단점 · 용도<\/th><\/tr>\n<tr><td>난로난방<\/td><td>가장 단순, 시설비 저렴<\/td><td>자동화 불가, 가스장해, 온도 불균일 / 소규모·보조난방<\/td><\/tr>\n<tr><td>전열난방<\/td><td>취급 가장 쉬움, 온도조절 가장 편리<\/td><td>정전 시 보온성 없음, 경제성 낮음 / 육묘·소형온실<\/td><\/tr>\n<tr><td>온풍난방<\/td><td>설치 쉬움, 예열 빠름, 배관 불필요, 효율 높음<\/td><td>공기 건조, 온도 분포 문제 / <b>일반 하우스에 가장 널리<\/b><\/td><\/tr>\n<tr><td>온수난방<\/td><td>정지 후에도 보온성 높음, 급격한 온도변화 없음<\/td><td>예열 길고 시설비 많음, 동결 위험 / <b>과채류·대규모<\/b><\/td><\/tr>\n<\/table>\n<ul>\n<li>난방비 절감 6가지: 저온신장성 작물 · 방열 억제 · 난방효율 향상 · 지중 유입 열량 증대 · 신재생에너지 · 복합환경조절장치<\/li>\n<li>환기량 = 환기율 × 바닥면적 = 환기횟수 × 시설용적 / 자연환기창 = 시설 표면적의 <b>15%<\/b> / 풍속 2m/s 이상 = 풍압력, 1m/s 이하 = 온도차 환기<\/li>\n<li>냉방 원리 = <b>기화냉각<\/b>(건구·습구 차가 클수록 효과↑) / 패드앤팬: 물 적게, 내구성 좋음, 차광 크고 <b>온도 경사<\/b> 생김 / 세무냉방(포그): 7~15kg/cm² 수압, 입자 작을수록 기화 쉬움 / 보조: 한랭사, 열선흡수유리<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>12주차 · 수직농장 내 온습도 환경<\/h3>\n<ul>\n<li>공기조화 = 온도·습도·기류·가스·오염물질을 재배에 맞게 조절 / 수직농장 핵심 공조기기 = <b>냉동기<\/b>(온도 저감 + 제습 동시)<\/li>\n<li><b>압축식<\/b>: 증발 → 압축 → 응축 → 팽창 순환 / 왕복동식 = 소용량, 스크롤·스크류 = 중용량, 원심식(터보) = 대용량<\/li>\n<li>냉매: R11·R12(오존층 파괴) → R123·R134a(HFC) 의무화 → 암모니아·CO₂·HFO 개발 중<\/li>\n<li><b>흡수식<\/b>: 압축기 불필요, LiBr 수용액, 증기식·온수식·직화식, 이중·3중효용식<\/li>\n<li><b>COP(성적계수)<\/b> = 생산 열량 ÷ 투입 에너지, 일반 3 이상 / 가스히트펌프 COP 1.5 내외지만 <b>제상운전 없음<\/b>, 배가스로 <b>탄산시비<\/b> 가능<\/li>\n<li>히트펌프 = 냉매로 열을 옮기는 냉난방 겸용, <b>4방 전환 밸브<\/b>로 냉난방 자동 전환<\/li>\n<li>공기조화기: 전공기방식(단일덕트·멀티존·이중덕트) / 물-공기방식(FCU) / 복사냉방은 결로 때문에 덕트방식과 병용<\/li>\n<li>가습: VPD 0.5~1.2kPa, 어린 작물에 간헐 가습 / 제습: 상대습도 <b>80% 이상<\/b>이면 필요, 히트펌프 냉각코일에서 결로되며 제습<\/li>\n<li>수직농장 환기횟수 0.01~0.02/h, 응결수는 재사용 가능<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>13주차 · 이산화탄소와 기류 환경<\/h3>\n<ul>\n<li>대기 효과: <b>온실효과<\/b>(CO₂·수증기가 적외선 흡수) / <b>양산효과<\/b>(먼지가 빛 차단)<\/li>\n<li>CO₂ 5% 이상 = 발아 종자 호흡 억제 / 10~20% = 식물 호흡 정지 / 적정 시비 농도 <b>500~1,000 μmol/mol<\/b>(경우에 따라 2,000까지)<\/li>\n<li>광도 낮으면 CO₂ 포화점↓ → 시비량 줄이고, 광도 높으면 늘림 / 시비하면 생장기간 5~10% 단축, 수량 12~22% 증가(스페인)<\/li>\n<li>장기간 고농도 → 광합성 저하(적응), 증산 억제, 노화 촉진<\/li>\n<li>온실 CO₂: 일출 후 광합성으로 하강(밀폐 시 100 이하까지) → 일몰 후 호흡으로 상승 / 환기하면 대기 농도와 비슷 / 토경재배는 미생물 호흡으로 높음 / <b>바닥이 높고 위로 갈수록 낮음<\/b><\/li>\n<li>시비 방법: 고체 발생제, 액화 CO₂ 주입, 연소식 발생기<\/li>\n<li>기류: 최소 <b>0.2 m/s<\/b>, 적정 <b>0.3~0.5 m/s<\/b>, <b>1.0 m/s 넘으면 스트레스<\/b> / 기류 불균일 → 생장 차이·팁번<\/li>\n<li>포름알데히드(내장재) → 초기에 온도 올려 휘발, 배기팬 가동<\/li>\n<\/ul><\/div>\n\n<div class=\"wk\"><h3>14주차 · 지상부 환경 측정 센서<\/h3>\n<table>\n<tr><th>센서<\/th><th>파장<\/th><th>단위<\/th><th>특징<\/th><\/tr>\n<tr><td>조도계(럭스미터)<\/td><td>380~720nm<\/td><td>lux<\/td><td>싸지만 <b>사람 눈 기준<\/b> → 광합성 분석에 부정확<\/td><\/tr>\n<tr><td>일사량계(pyranometer)<\/td><td>300~3,000nm<\/td><td>W/m²<\/td><td>광전지 방식 / 열 검출 방식(검은·흰 수광판 온도차)<\/td><\/tr>\n<tr><td><b>광양자 센서<\/b><\/td><td>400~700nm(PAR)<\/td><td>μmol/m²/s<\/td><td><b>PPFD 측정<\/b>, 포토다이오드 + 필터, 모든 광원 측정 가능<\/td><\/tr>\n<tr><td>분광복사계<\/td><td>용도별 다름<\/td><td>용도별<\/td><td><b>파장별<\/b> 광에너지, 광질 분석, 소프트웨어 필요<\/td><\/tr>\n<\/table>\n<ul>\n<li>온도 측정 원리 = <b>저항 · 열기전력 · 복사<\/b><\/li>\n<li>서미스터: 반도체, PTC(온도↑ 저항↑) / <b>NTC(온도↑ 저항↓)<\/b>, 보통 NTC를 가리킴<\/li>\n<li>측온저항체(RTD): 백금·니켈·구리, 온도↑ 저항↑, 안정·감도 우수, <b>백금 100Ω<\/b>이 냉난방 제어용으로 많이 쓰임<\/li>\n<li>열전대: 두 도체 양끝 접합, <b>열전 현상<\/b>, 원래 온도차 계측 / 농업은 <b>T형(구리-콘스탄탄)<\/b>, 1℃당 약 40μV<\/li>\n<li>복사온도계(적외선 온도계): <b>비접촉<\/b>, 잎·토양 표면온도<\/li>\n<li>습도: <b>건습구 온도계<\/b>(백엽상, 통풍 2~3m/s) / 전자식(세라믹: 0~100%, ±2~3%, 응답 10~20초 / 고분자) → 6개월에 1회 검정<\/li>\n<li>CO₂: <b>비분산적외선(NDIR)<\/b>, 4,300nm 흡수, 비어-램버트 법칙 / 확산식(기본) vs 흡입식(펌프로 빠르게, 확산식은 2분 이상)<\/li>\n<li>풍속계: 회전형(온실 외부) / 열선(백금·니켈, 0.1~20m/s, 수직농장 미세 기류)<\/li>\n<\/ul><\/div>\n\n", "calc": "\n<table>\n<tr><th style=\"width:28%\">계산<\/th><th>공식<\/th><th style=\"width:32%\">예시<\/th><\/tr>\n<tr><td>필요 열량(현열)<\/td><td>Q = c × m × Δt<\/td><td>1.5 × 2 × 3 = 9 kcal<\/td><\/tr>\n<tr><td>절대습도<\/td><td>x = 수증기 질량 ÷ 건조공기 질량<\/td><td>5 ÷ 10 = 0.5 kg/kg'<\/td><\/tr>\n<tr><td>절대온도<\/td><td>K = 273 + ℃<\/td><td>20℃ = 293K<\/td><\/tr>\n<tr><td>발달 속도<\/td><td>1 ÷ 소요일수<\/td><td>1 ÷ 40 = 0.025/day<\/td><\/tr>\n<tr><td>DIF<\/td><td>주간 평균온도 − 야간 평균온도<\/td><td>주간 22, 야간 18 → +4<\/td><\/tr>\n<tr><td>보온비<\/td><td>바닥면적 ÷ 표면적<\/td><td>클수록 보온 유리<\/td><\/tr>\n<tr><td>환기량<\/td><td>환기율 × 바닥면적 = 환기횟수 × 시설용적<\/td><td>—<\/td><\/tr>\n<tr><td>전기소모량<\/td><td><b>E = Q ÷ COP<\/b><\/td><td>10 ÷ 5 = 2 kcal/h<\/td><\/tr>\n<\/table>\n<div class=\"note\">※ DIF 예시 숫자는 제가 만든 것이고, 공식은 PPT 그대로입니다.<\/div>\n\n", "quiz": [{"w": "9주차", "q": "비열이 1.5 kcal/kg·℃인 액체 2kg의 온도를 3℃ 올리는 데 필요한 열량은? (Q = c·m·Δt)", "o": ["1 kcal", "3 kcal", "6 kcal", "9 kcal"], "a": 3, "e": "Q = c × m × Δt = 1.5 × 2 × 3 = 9 kcal"}, {"w": "9주차", "q": "건구온도와 습구온도가 같을 경우의 온도를 의미하는 용어는?", "o": ["노점온도", "포화온도", "건구온도", "습구온도"], "a": 1, "e": "건구 = 습구이면 상대습도 100%, 증발냉각이 없는 포화 상태"}, {"w": "9주차", "q": "온실 안에 건조공기 10kg, 수증기 5kg이 있을 때 절대습도는?", "o": ["0 kg/kg'", "0.5 kg/kg'", "1.0 kg/kg'", "2.0 kg/kg'"], "a": 1, "e": "절대습도 = 수증기 질량 ÷ 건조공기 질량 = 5 ÷ 10 = 0.5"}, {"w": "9주차", "q": "동일한 온도에서 수증기를 공급하여 절대습도와 상대습도가 상승하는 과정은?", "o": ["가습 과정", "난방 과정", "냉방 과정", "증발냉각 과정"], "a": 0, "e": "가습 = 같은 온도에서 수증기 공급 → 절대·상대습도 상승"}, {"w": "10주차", "q": "온실 내부의 온도 특성에 대한 설명으로 옳은 것은?", "o": ["노지에 비해 온도의 일교차가 작다.", "온실 내의 지온은 외부의 지온보다 낮다.", "온실 내부에서는 어느 위치나 온도가 같다.", "창문·출입문의 위치, 난방시설 배치 등에 따라 실내 온도가 달라진다."], "a": 3, "e": "일교차는 노지보다 크고(약 50℃ vs 20℃), 지온은 외부보다 높고, 위치마다 온도가 다름 ★교수님 밑줄"}, {"w": "10주차", "q": "전류에 대한 설명으로 옳지 않은 것은?", "o": ["광합성 산물의 하강 이동을 의미한다.", "전류에는 수용부 온도가 가장 큰 요인으로 작용한다.", "광합성 산물의 이동방향 변화는 환경에 따라 달라진다.", "낮은 야간 온도에서 전류속도가 감소하면 탄수화물 과잉 현상이 나타난다."], "a": 0, "e": "전류(translocation) = 광합성 산물의 '상하방향' 이동 ★교수님 밑줄"}, {"w": "10주차", "q": "주야간온도차(DIF)에 대한 설명으로 옳은 것은?", "o": ["Diffuse light를 줄인 용어이다.", "종자의 발아에 중요한 역할을 한다.", "(+) DIF 조건에서 초장이 길어진다.", "야간 최고온도에서 주간 최저온도를 뺀 값이다."], "a": 2, "e": "DIF = 주간 평균온도 − 야간 평균온도, (+)DIF → 초장↑, (−)DIF → 초장↓"}, {"w": "10주차", "q": "고습도 조건에서 발생할 수 있는 문제가 아닌 것은?", "o": ["증산속도가 크게 저하된다.", "곰팡이 등의 병해가 발생한다.", "이동성이 높은 K의 흡수가 제한된다.", "꽃가루 방출이 원활하지 않아 수분수정이 불량해진다."], "a": 2, "e": "고습도에서 흡수가 부족해지는 건 이동성이 '낮은 Ca' ★교수님 밑줄"}, {"w": "11주차", "q": "보온 효과는 크지만 노동력이 많이 필요한 단점이 있는 보온 방식은?", "o": ["외면피복", "토양 멀칭", "축열물주머니", "2중 고정피복"], "a": 0, "e": "외면피복 = 섬피·보온매트·부직포를 바깥에 덮음, 보온 효과 크지만 노동력 많이 듦"}, {"w": "11주차", "q": "난방비를 절감할 수 있는 대책으로 옳지 않은 것은?", "o": ["방열 억제", "신재생에너지 이용", "고온신장성 작물 선택", "복합환경조절장치 사용"], "a": 2, "e": "맞는 대책은 '저온'신장성 작물 선택"}, {"w": "11주차", "q": "패드앤팬법과 세무냉방법에서 사용하는 냉방 원리는?", "o": ["기화냉각", "액화냉각", "냉방부하", "과포화현상"], "a": 0, "e": "물이 증발(기화)하며 공기의 열을 빼앗는 기화냉각"}, {"w": "12주차", "q": "투입 에너지 대비 생산 열량으로 계산하는 냉방기의 효율을 표현하는 용어는?", "o": ["COP", "COD", "POP", "COC"], "a": 0, "e": "COP(성적계수) = 생산 열량 ÷ 투입 에너지, 일반 냉동기 3 이상"}, {"w": "12주차", "q": "냉매로 저온 열원을 고온으로, 고온 열원을 저온으로 전달하는 냉난방 장치는?", "o": ["냉각기", "냉동기", "히트펌프", "다이아프램 펌프"], "a": 2, "e": "히트펌프 「쌍방으로 기능 가능」 / 다이아프램 펌프 「횡경막 같은 원리」"}, {"w": "12주차", "q": "냉방부하 10 kcal/h인 수직농장에서 COP 5인 히트펌프를 가동할 때 전기소모량(kcal/h)은?", "o": ["1", "2", "5", "10"], "a": 1, "e": "E = Q ÷ COP = 10 ÷ 5 = 2 ★교수님이 공식을 크게 써 주심"}, {"w": "13주차", "q": "이산화탄소 농도가 증가하면 식물의 광합성은 어떤 곡선을 따라 증가하는가?", "o": ["포물선", "사인곡선", "포화곡선", "정규분포곡선"], "a": 2, "e": "처음엔 급히 늘다가 완만해지는 포화곡선 (교수님이 그래프를 그려 주심)"}, {"w": "13주차", "q": "이산화탄소 농도 측정에 가장 널리 사용되는 방식은?", "o": ["열전도식 측정법", "적외선가스분석법", "전기전도식 측정법", "가스크로마토그래프법"], "a": 1, "e": "비분산적외선(NDIR), CO₂는 4,300nm 적외선을 흡수 — 13·14주차에 같은 문제가 두 번!"}, {"w": "13주차", "q": "새로 지은 수직농장에서 작물 생육에 악영향을 미칠 수 있는 물질은?", "o": ["일산화이수소", "포름알데히드", "플라보노이드", "킬레이트 아연"], "a": 1, "e": "내장재 접합제에서 나오는 포름알데히드 → 초기에 온도 올려 휘발, 배기팬 가동"}, {"w": "14주차", "q": "광합성유효광량자속밀도(PPFD)를 측정하기 위해 사용하는 센서는?", "o": ["조도 센서", "분광복사계", "일사량 센서", "광량자 센서"], "a": 3, "e": "광양자 센서: 400~700nm(PAR), 단위 μmol/m²/s"}, {"w": "14주차", "q": "양접합점에 온도차를 주면 회로에 전류가 흐르는 현상은?", "o": ["뇌전", "열전", "감전", "방전"], "a": 1, "e": "열전 현상 → 열전대 온도센서의 원리"}, {"w": "14주차", "q": "이산화탄소 농도 측정을 위해 가장 널리 사용되는 방식은?", "o": ["열전도식 측정법", "적외선가스분석법", "전기전도식 측정법", "가스크로마토그래프법"], "a": 1, "e": "13주차와 똑같은 문제 → 출제 1순위 [예상]"}]};
+const L=['가','나','다','라'];
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let wrong=new Set(load('jbf_wrong',[]));
+let best=load('jbf_best',null);
+const themeBtn=$('#themeBtn');
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function paint(){themeBtn.textContent=isDark()?'☀️':'🌙'}
+themeBtn.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('jb_theme',n)}catch(e){}paint()};paint();
+let run=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(ids,label){run={ids,label,i:0,right:0,done:false,picked:null};location.hash='#play';render()}
+function weeks(){return [...new Set(D.quiz.map(q=>q.w))]}
+function home(){
+  const ws=weeks();
+  app.innerHTML=`<section class="card hero"><h1>기말 시험대비 퀴즈</h1>
+  <div class="muted">9~14주차 PPT 퀴즈 ${D.quiz.length}문제 · 정답은 교수님 빨간 필기본 동그라미와 대조함${best!==null?` · 최고 기록 <b>${best}/${D.quiz.length}</b>`:''}</div>
+  <div class="grid">
+   <button class="btn primary" id="all">▶ 전체 풀기<small>${D.quiz.length}문제 순서대로</small></button>
+   <button class="btn" id="rnd">🔀 섞어서 풀기<small>순서 랜덤</small></button>
+   <button class="btn" id="wr">❌ 오답만<small>${wrong.size}문제 저장됨</small></button>
+   <a class="btn" href="#notes" style="text-decoration:none">✍️ 교수님 필기<small>★ 빨간 필기 모음</small></a>
+  </div>
+  <div class="muted" style="margin-top:14px;font-weight:700">주차별로 풀기</div>
+  <div class="chips">${ws.map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('')}</div></section>
+  <section class="card warn">${D.excl.replace('<div class="box warn">','').replace(/<\/div>\s*$/,'').replace('<b>시험에 안 나온다고 표시된 것 (공부 안 해도 됨)</b>','<h3>🚫 시험에 안 나온다고 표시된 것</h3>')}</section>
+  <section class="card muted">시험 형식 [예상]: 중간고사 필기처럼 「퀴즈와 비슷하거나 똑같은 문제 5개 정도 + 나머지 랜덤」이면 이 20문제는 꼭 다 맞혀야 합니다. 13·14주차에 같은 CO₂ 측정 문제가 두 번 나와 출제 1순위로 봅니다.</section>`;
+  const all=D.quiz.map((_,i)=>i);
+  $('#all').onclick=()=>start(all,'전체');
+  $('#rnd').onclick=()=>start(shuffle(all),'랜덤');
+  $('#wr').onclick=()=>wrong.size?start(shuffle([...wrong]),'오답'):(location.hash='#wrong');
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>start(all.filter(i=>D.quiz[i].w===b.dataset.w),b.dataset.w));
+}
+function play(){
+  if(!run){location.hash='#home';return}
+  if(run.done){
+    const n=run.ids.length;
+    if(run.label==='전체'||run.label==='랜덤'){if(best===null||run.right>best){best=run.right;save('jbf_best',best)}}
+    app.innerHTML=`<section class="card" style="text-align:center"><div class="muted">${run.label} 결과</div><div class="score">${run.right} / ${n}</div>
+    <div class="muted">${run.right===n?'전부 정답! 시험장에서도 이대로 🎉':'틀린 문제는 오답 탭에 저장됐어요.'}</div>
+    <div class="grid"><button class="btn primary" id="again">다시 풀기</button><button class="btn" id="go">처음으로</button></div></section>`;
+    $('#again').onclick=()=>start(shuffle(run.ids),run.label);$('#go').onclick=()=>{location.hash='#home'};return;
+  }
+  const idx=run.ids[run.i],q=D.quiz[idx],n=run.ids.length,p=run.picked;
+  app.innerHTML=`<section class="card"><div class="qmeta"><span>${q.w} · ${run.label}</span><span>${run.i+1} / ${n}</span></div>
+  <div class="prog"><i style="width:${(run.i/n)*100}%"></i></div>
+  <div class="qtext">${q.q}</div>
+  ${q.o.map((o,k)=>`<button class="opt${p===null?'':k===q.a?' ok':(k===p?' ng':'')}" data-k="${k}" ${p!==null?'disabled':''}><b>(${L[k]})</b>${o}</button>`).join('')}
+  ${p===null?'':`<div class="exp ${p===q.a?'ok':'ng'}"><strong>${p===q.a?'정답입니다!':'아쉬워요. 정답은 ('+L[q.a]+')'}</strong>${q.e}</div>
+  <button class="btn primary next" id="nx">${run.i+1<n?'다음 문제 →':'결과 보기'}</button>`}</section>`;
+  if(p===null)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;run.picked=k;if(k===q.a){run.right++;wrong.delete(idx)}else wrong.add(idx);save('jbf_wrong',[...wrong]);play()});
+  else $('#nx').onclick=()=>{run.i++;run.picked=null;if(run.i>=n)run.done=true;play();scrollTo(0,0)};
+}
+function wrongView(){
+  if(!wrong.size){app.innerHTML=`<section class="card empty">❌ 저장된 오답이 없어요.<br>퀴즈를 풀면 틀린 문제가 여기에 모입니다.</section>`;return}
+  app.innerHTML=`<section class="card"><h2 style="margin:0 0 6px;font-size:18px">오답 노트 (${wrong.size})</h2>
+  <div class="grid"><button class="btn primary" id="re">오답만 다시 풀기</button><button class="btn" id="clr">오답 비우기</button></div></section>`+
+  [...wrong].sort((a,b)=>a-b).map(i=>{const q=D.quiz[i];return `<section class="card"><div class="qmeta"><span>${q.w}</span></div><div class="qtext" style="font-size:15.5px">${q.q}</div><div class="exp ok"><strong>정답 (${L[q.a]}) ${q.o[q.a]}</strong>${q.e}</div></section>`}).join('');
+  $('#re').onclick=()=>start(shuffle([...wrong]),'오답');
+  $('#clr').onclick=()=>{wrong.clear();save('jbf_wrong',[]);wrongView()};
+}
+function doc(title,html,sub){app.innerHTML=`<section class="card hero"><h1 style="font-size:20px">${title}</h1><div class="muted">${sub}</div></section><section class="card doc">${html}</section>`}
+function render(){
+  const h=(location.hash||'#home').slice(1);
+  document.querySelectorAll('.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.t===h||(h==='play'&&a.dataset.t==='home')));
+  if(h==='play')play();
+  else if(h==='wrong')wrongView();
+  else if(h==='notes')doc('✍️ 교수님 빨간 필기 모음',D.notes,'★ = 교수님 빨간 필기로 강조 · 「」 = 필기 메모 원문');
+  else if(h==='summ')doc('📚 주차별 핵심 요약',D.summ,'9~14주차 PPT 본문 기준');
+  else if(h==='calc')doc('🧮 계산 카드',D.calc,'공식은 PPT 그대로');
+  else home();
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
