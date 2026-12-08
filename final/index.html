@@ -536,12 +536,14 @@ function qhome(){
    <div class="chips">${[10,20,30,'all'].map(v=>`<button class="chip ${S.n===v?'on':''}" data-n="${v}">${v==='all'?'전부':v+'문제'}</button>`).join('')}</div>
    <p style="color:var(--sub);font-size:14px">${p.length}문제 중 ${n}문제를 섞어서 냅니다</p>
    <button class="big" id="go">퀴즈 시작</button>
+   <div class="row"><button class="big ghost" id="all">📚 전체 문제 풀기 (${Q.length})</button></div>
    <div class="row"><button class="big ghost" id="pp">📌 PPT 퀴즈만 (${Q.filter(q=>q.pp).length})</button></div>
    <div class="row"><button class="big ghost" id="wk" ${wk?'':'disabled style="opacity:.45"'}>🔁 틀린 문제만 (${wk})</button></div>
    <button class="link" id="rs">기록 초기화</button></div>`;
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const v=+b.dataset.q;if(!v)S.ql=[];else{const i=S.ql.indexOf(v);i<0?S.ql.push(v):S.ql.splice(i,1);}save();qhome();});
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const v=b.dataset.n;S.n=v==='all'?'all':+v;save();qhome();});
   $('#go').onclick=()=>start(shuf(p).slice(0,n),'퀴즈');
+  $('#all').onclick=()=>start(shuf(Q),'전체 문제');
   $('#wk').onclick=()=>wk&&start(shuf(weak()),'틀린 문제 다시');
   $('#pp').onclick=()=>start(shuf(Q.filter(q=>q.pp)),'PPT 퀴즈');
   const rs=$('#rs');rs.onclick=()=>{if(!rs.dataset.c){rs.dataset.c=1;rs.textContent='한 번 더 누르면 기록이 지워집니다';setTimeout(()=>{delete rs.dataset.c;rs.textContent='기록 초기화';},3000);return;}S.st={};save();qhome();};
