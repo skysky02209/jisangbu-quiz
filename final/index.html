@@ -38,7 +38,7 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 </style>
 <header class="top"><div class="top-in">
   <div class="ttl"><h1>지상부환경관리</h1><small>9~14주차 기말 대비 · <a href="../" style="color:inherit">중간고사 앱</a></small></div>
-  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="calc">🧮 계산</button></div>
+  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="essay">✍️ 서술형</button><button data-tab="calc">🧮 계산</button></div>
 </div></header>
 
 <style>
@@ -58,6 +58,25 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 .empty{color:var(--sub);text-align:center;padding:30px 0}
 .legend{font-size:13px;color:var(--sub);margin:4px 0 0}
 mark{background:var(--hi);color:var(--hiink);border-radius:3px}
+</style>
+
+<style>
+.es-top{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.es{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.es .meta{font-size:13px;font-weight:800;color:var(--g);display:flex;justify-content:space-between;gap:8px}
+.es .meta .p{color:var(--red);letter-spacing:1px}
+.es h3{font-size:17px;margin:6px 0 10px;line-height:1.5}
+.es .ans{background:#fffbea;border:1.5px solid #f1d77a;border-radius:12px;padding:12px;font-size:16px;line-height:1.7;font-weight:600}
+.es .kw{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 4px}
+.es .kw span{background:var(--hi);color:var(--hiink);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:700}
+.es details{margin-top:8px;font-size:14px;color:#333}
+.es details summary{cursor:pointer;color:var(--sub);font-weight:700}
+.es details li{margin:4px 0}
+.es .btns{display:flex;gap:8px;margin-top:10px}
+.es .btns button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer}
+.es .btns button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.es.done{opacity:.72}
+.es-note{font-size:13px;color:var(--sub);margin:6px 0}
 </style>
 <main id="note"></main>
 
@@ -96,6 +115,7 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 .link{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13.5px;display:block;margin:16px auto 0;min-height:44px}
 </style>
 <main id="quiz" hidden></main>
+<main id="essay" hidden></main>
 <style>
 #calc,#pest{max-width:none;padding:0}
 .frame{display:block;width:100%;height:calc(100dvh - 104px);border:0}
@@ -151,6 +171,106 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 
 <script>// 지상부환경관리 기말 범위 (9~14주차) — 받은 PPT 내용 + PPT 필기 기준
 // ★ = PPT에 필기(밑줄·동그라미·별표·메모)된 내용
+// 서술형 예상문제: p = 출제 가능성(3=가장 높음), a = 시험지에 쓸 답안(PPT 문장 기준), k = 꼭 들어가야 할 핵심어, s = PPT 원문
+window.ES = [
+{l:10,p:3,q:'탄수화물 과잉 증상이란 무엇인지 쓰고, 나타나는 증상을 쓰시오.',
+ a:'주간에 생성된 광합성 산물이 야간의 저온에 의하여 다른 기관으로 정상적으로 전류되지 않는 현상이다. 잎이 진녹색이 되고 엽육이 두꺼워진다.',
+ k:['주간 광합성 산물','야간 저온','정상적으로 전류 안 됨','잎 진녹색','엽육 두꺼워짐'],
+ s:['주간에 생성된 광합성 산물이 야간의 저온에 의하여 다른 기관으로 정상적으로 전류(translocation) 되지 않는 현상이 발생한다.','잎의 진녹색화가 일어나고 엽육이 두꺼워진다.']},
+{l:10,p:3,q:'전류의 의미와 전류에 가장 큰 영향을 주는 요인을 쓰고, 야간 온도가 낮을 때 나타나는 현상을 쓰시오.',
+ a:'전류는 광합성 산물의 상하방향 이동이다. 온도(특히 수용부 온도)가 가장 큰 요인이며, 낮은 야간 온도에서 전류속도가 감소하면 탄수화물 과잉 현상이 나타난다.',
+ k:['상하방향 이동','수용부 온도','낮은 야간 온도','전류속도 감소','탄수화물 과잉'],
+ s:['전류는 광합성 산물의 상하방향 이동을 의미한다.','전류에는 온도(특히 수용부 온도)가 가장 큰 요인으로 작용하며, 낮은 야간 온도 조건에서 전류속도가 감소하면 탄수화물 과잉 현상이 나타난다.','공급부 -> 수용부, 수용부 -> 공급부로 광합성산물의 이동방향 변화는 환경에 따라 달라진다.']},
+{l:10,p:3,q:'과채류 시설재배 시 광합성과 전류를 고려한 합리적 온도관리 방법을 쓰시오.',
+ a:'충분한 광조건에서 20~25℃의 온도로 광합성을 촉진시키고, 일몰 후 4~5시간 동안 작물별 최적 전류 온도로 관리한다.',
+ k:['충분한 광','20~25℃','광합성 촉진','일몰 후 4~5시간','최적 전류 온도'],
+ s:['충분한 광조건, 20-25℃의 온도로 광합성을 촉진시킨다.','일몰 후 4-5시간 동안 작물별 최적 전류 온도로 관리한다.']},
+{l:10,p:3,q:'주야간 온도차(DIF)의 정의를 쓰고, (+)DIF와 (−)DIF가 초장에 미치는 영향을 쓰시오.',
+ a:'DIF는 주간 평균온도에서 야간 평균온도를 뺀 값이다. (+)와 (−) 값을 가지며 같으면 0이다. (+)DIF에서는 초장이 길어지고 (−)DIF에서는 초장이 짧아진다.',
+ k:['주간 평균온도 − 야간 평균온도','(+)·(−)·0','(+) 초장 길어짐','(−) 초장 짧아짐'],
+ s:['주야간 온도차(DIF, difference)는 주간과 야간 온도의 차이(주간 평균온도에서 야간 평균온도를 뺀 값)를 의미한다.','(+)와 (-) 값을 가질 수 있으며 주간과 야간의 평균온도가 같으면 0이다.','(+) DIF 조건에서 초장이 길어지고, (-) DIF 조건에서 초장이 짧아진다.']},
+{l:10,p:3,q:'수증기압포차(VPD)와 증산의 관계를 쓰고, 고습도 조건(VPD 0.2kPa)에서 나타나는 문제를 쓰시오.',
+ a:'증산은 잎과 대기 간의 VPD에 비례하여 증가한다. 고습도 조건에서는 증산속도가 크게 저하되어 수분의 상승 흐름이 줄고, 이동성이 낮은 Ca의 흡수가 부족해지며, 꽃가루 방출 불량과 곰팡이 등 병해가 발생한다.',
+ k:['VPD에 비례','증산속도 저하','수분 상승 흐름 감소','Ca 흡수 부족','꽃가루 방출 불량','병해'],
+ s:['작물의 증산은 잎과 대기 간의 수증기압포차(VPD)에 비례하여 증가한다.','고습도 조건(VPD 0.2kPa 수준): 증산속도가 크게 저하한다. 식물체에서의 수분의 상승 흐름이 줄어든다. 이동성이 낮은 Ca의 흡수가 부족해진다. 꽃가루의 방출이 원활하지 않게 된다. 곰팡이 등의 병해가 발생한다.']},
+{l:10,p:2,q:'적합한 지온 범위를 쓰고, 지온이 30℃ 이상일 때와 지온이 저하될 때의 영향을 쓰시오.',
+ a:'대부분의 작물에서 적합한 지온은 15~20℃이다. 30℃ 이상에서는 뿌리 호흡 증가로 광합성 산물이 손실되고, 지온 저하 시에는 뿌리 생장속도와 양분흡수(인산, 질소 등)가 저해된다.',
+ k:['15~20℃','30℃ 이상 뿌리 호흡 증가','광합성 산물 손실','뿌리 생장속도 저해','양분흡수 저해(인산, 질소)'],
+ s:['대부분의 작물에서 적합한 지온 범위는 15-20℃이다(13℃ 최저한계, 25℃ 최고 한계).','30℃ 이상에서는 뿌리 호흡 증가로 광합성 산물 손실이 일어난다.','지온 저하 시, 뿌리의 생장속도 저해, 양분흡수 저해(인산, 질소 등)등이 발생할 수 있다.']},
+{l:10,p:2,q:'온실 외피복재 부근에서 횡단적 대류가 형성되는 이유를 쓰시오.',
+ a:'외피복재의 온도는 실내 공기보다 낮아(난방 시 10~15℃ 차이) 외피복재 내면을 접하는 공기가 냉각되어 하강하는데, 온실의 지붕이 경사져 있어 횡단적 대류가 형성된다.',
+ k:['외피복재 온도 낮음','10~15℃','공기 냉각·하강','지붕 경사','횡단적 대류'],
+ s:['온실 외피복재의 온도는 실내 공기보다 낮으며, 한낮이나 난방을 할 경우 온도차가 10-15℃ 정도가 된다.','따라서 외피복재의 내면을 접하는 공기가 냉각되어 하강하는데 온실의 지붕은 경사져 있어 횡단적 대류가 형성된다.']},
+{l:10,p:2,q:'온실 내부의 습도 변화 요인 3가지를 쓰고, 수분흡수와 증산량의 크기에 따른 식물의 반응을 쓰시오.',
+ a:'습도 변화 요인은 대기온도, 증산량, 환기수준이다. 수분흡수<증산량이면 세포압력이 감소해 식물체에 비축된 물을 이용하고, 수분흡수>증산량이면 세포압력이 증가해 일액현상이 발생한다.',
+ k:['대기온도','증산량','환기수준','흡수<증산: 세포압력 감소','흡수>증산: 일액현상'],
+ s:['온실내부의 습도 변화 요인: 대기온도, 증산량, 환기수준','수분흡수<증산량: 세포압력 감소, 식물체에 비축된 물 이용','수분흡수>증산량: 세포압력 증가, 일액현상 발생']},
+{l:11,p:3,q:'2중 고정피복의 장점과 단점을 쓰시오.',
+ a:'장점: 1층 커튼과 비교하여 기밀성이 뛰어나 보온효과가 높고, 개폐 장치나 노력이 들지 않는다. 단점: 광선투과량이 감소한다.',
+ k:['기밀성','보온효과 높음','개폐 장치·노력 불필요','광선투과량 감소'],
+ s:['1층 커튼과 비교하여 기밀성이 뛰어나 보온효과가 높다.','개폐 장치나 노력이 들지 않는다.','광선투과량이 감소한다.','고정피복의 경우 투광량을 고려하여 10cm 정도가 실용적인 수준이다.']},
+{l:11,p:3,q:'난방부하와 최대난방부하를 각각 설명하시오.',
+ a:'난방부하는 난방을 하면서 온실로부터 실외로 방출되는 전체 열량 가운데 난방설비로 충당하지 않으면 안 되는 열량이다. 최대난방부하는 재배기간 중 기온이 가장 낮은 시간대의 난방부하이다.',
+ k:['실외로 방출되는 열량','난방설비로 충당','기온이 가장 낮은 시간대'],
+ s:['난방 부하(heating load): 난방을 하면서 온실로부터 실외로 방출되는 전체 열량 가운데 난방설비로 충당하지 않으면 안 되는 열량을 말한다.','최대난방부하: 재배기간 중 기온이 가장 낮은 시간대의 난방부하를 의미한다.']},
+{l:11,p:2,q:'보온비를 정의하고, 온실 면적과 보온비의 관계를 쓰시오.',
+ a:'보온비는 온실 바닥면적을 온실 표면적으로 나눈 값으로 클수록 보온에 유리하다. 1,000m²까지는 면적이 커짐에 따라 보온비도 정비례해서 증가한다.',
+ k:['바닥면적 ÷ 표면적','클수록 유리','1,000m²까지 정비례 증가'],
+ s:['보온비 = 온실 바닥면적/온실 표면적','보온비가 클수록 보온에 유리하다.','1,000m² 까지 면적이 커짐에 따라 보온비도 정비례해서 증가한다.']},
+{l:11,p:2,q:'난방비 절감 대책을 3가지 이상 쓰시오.',
+ a:'저온신장성이 높은 품종과 대목을 선택한다. 방열을 억제한다. 신·재생에너지를 이용한다. 복합환경조절장치를 사용한다.',
+ k:['저온신장성 작물','방열 억제','신·재생에너지','복합환경조절장치'],
+ s:['① 저온신장성 작물: 저온 신장성이 높은 품종과 대목을 선택한다.','② 방열 억제','⑤ 신·재생에너지 이용','⑥ 복합환경조절장치']},
+{l:11,p:2,q:'패드앤팬법과 세무냉방법의 냉방 원리를 쓰고, 각각을 간단히 설명하시오.',
+ a:'두 방법 모두 기화냉각을 이용한다. 덜 포화된 공기가 물과 접촉하면 물을 증발시키며 공기 자체가 냉각된다. 패드앤팬법은 물의 소비량이 적고 전력이 많이 들지 않지만 실내 온도 경사가 생긴다. 세무냉방법은 물방울 입자를 분사해 공기를 가습 냉각하고 환기팬으로 배기한다.',
+ k:['기화냉각','물 증발 → 공기 냉각','패드앤팬: 온도 경사','세무: 물방울 분사 + 환기팬'],
+ s:['덜 포화된 공기가 이보다 저온의 물과 접촉하면 물에 열을 주어 증발시킴과 동시에 공기 자체가 냉각되는 기화냉각 현상을 주로 이용한다.','패드앤팬법: 물의 소비량이 적고 내구성이 좋다. 전력이 많이 소모되지 않는다. 실내의 온도 경사가 생긴다.','세무냉방법: 물방울 입자를 분사하여 공기를 가습 냉각하고 환기팬으로 배기한다.']},
+{l:12,p:3,q:'히트펌프의 정의를 쓰고, 전기를 이용할 때 보일러 대신 히트펌프를 쓰는 것이 바람직한 이유를 쓰시오.',
+ a:'히트펌프는 냉매의 발열 또는 응축열을 이용해 저온의 열원을 고온으로, 고온의 열원을 저온으로 전달하는 냉난방 장치이다. 전기 보일러는 1kW의 동력으로 1kW 이상의 열량을 낼 수 없지만, 히트펌프는 COP가 3 이상이라 에너지 효율이 높기 때문이다.',
+ k:['저온→고온, 고온→저온 전달','냉난방 장치','전기 보일러 1kW → 1kW 이상 불가','COP 3 이상'],
+ s:['히트펌프는 냉매의 발열 또는 응축열을 이용해 저온의 열원을 고온으로, 반대로 고온의 열원을 저온으로 전달할 수 있는 냉난방 장치이다.','전기 보일러는 1kW의 동력으로 1kW 이상의 열량을 낼 수 없기 때문에 전기를 이용할 경우 에너지 효율을 고려한다면 보일러 대신 히트펌프를 활용하는 것이 바람직하다.']},
+{l:12,p:2,q:'인공광 수직농장에서 냉방이 필요한 이유를 쓰시오.',
+ a:'빛을 켜 두는 시간에는 인공광의 발열을 해소하기 위해, 야간에도 식물의 호흡을 억제하기 위해 냉방이 필요하다. 그래서 냉방부하가 난방부하보다 크다.',
+ k:['인공광 발열 해소','야간 호흡 억제','냉방부하 > 난방부하'],
+ s:['빛을 켜 두는 시간에는 인공광의 발열을 해소하기 위해 냉방이 필요하며, 야간에도 식물의 호흡을 억제하기 위해 냉방이 필요하다.']},
+{l:12,p:2,q:'압축식 냉동기와 흡수식 냉동기의 원리를 각각 쓰시오.',
+ a:'압축식은 냉매의 증발·압축·응축·팽창이 순환하며, 고온의 응축기(실외)에서 열을 방출하고 증발기(실내)에서 냉각된 공기를 공급한다. 흡수식은 물이 진공에서 저온에 증발하는 성질을 이용해, 물을 잘 흡수하는 리튬브로마이드(LiBr) 수용액을 흡수기에 넣고 물이 5℃ 근방에서 증발하게 한다.',
+ k:['증발·압축·응축·팽창','응축기 열 방출 / 증발기 냉각','진공 저온 증발','LiBr','5℃'],
+ s:['압축식 냉동기는 냉매의 증발, 압축, 응축, 팽창 과정이 순환 과정을 이루는 냉동 장치로 고온의 응축기에서 외부로 열을 방출하고 증발기에서 냉각된 공기를 공급한다.','물이 진공에서는 저온에서 증발하는 성질을 이용하며, 물을 잘 흡수하는 리튬브로마이드(LiBr) 수용액을 흡수기에 넣고 물이 5℃ 근방에서 증발하게 만든다.']},
+{l:13,p:3,q:'온실 내 CO₂ 농도를 증가시켰을 때의 효과를 쓰시오.',
+ a:'CO₂는 광합성의 재료이며 농도가 높아지면 광합성이 포화곡선을 따라 증가한다. 식물의 생장기간을 5~10% 정도 단축시킬 수 있고, 수확량 증가 및 품질 개선 효과가 크다.',
+ k:['광합성 재료','포화곡선','생장기간 5~10% 단축','수확량 증가','품질 개선'],
+ s:['이산화탄소는 식물의 기공으로 흡수되어 광합성의 재료로 사용','이산화탄소 농도가 높아지면 광합성 속도가 급격하게 증가하다가 완만한 증가 양상으로 변한다(포화곡선).','온실 내부의 CO₂ 농도를 증가시키게 되면, 식물의 생장기간을 5-10% 정도 단축시킬 수 있으며, 수확량 증가 및 품질 개선에 효과가 매우 큰 것으로 알려져 있다.']},
+{l:13,p:2,q:'새로 설치한 수직농장에서 포름알데히드 피해의 원인과 대책을 쓰시오.',
+ a:'내장재 접합제 성분에서 발생하는 포름알데히드에 의해 엽채류에 반점이나 생리장해가 생긴다. 설치 초기에는 내부 온도를 올려 포름알데히드를 휘발시킨 뒤 배기팬을 자주 작동시켜 유해가스를 외부로 내보내고 신선한 공기를 들여온다.',
+ k:['내장재 접합제','엽채류 반점·생리장해','온도 올려 휘발','배기팬 작동'],
+ s:['수직농장을 처음 설치할 때, 내장재 접합제 성분에서 발생하는 포름알데히드라는 유해가스에 의해 엽채류에서 반점 또는 생리장해가 발생할 수 있다.','수직농장 설치 초기에는 내부에 온도를 올려 내장재에 있는 포름알데히드를 휘발시킨다.','이후 배기팬을 자주 작동시켜 유해가스를 외부로 방출되도록 하며 신선한 공기를 들여올 필요가 있다.']},
+{l:13,p:1,q:'수직농장에서 소형 유동팬의 설치 방법과 역할을 쓰시오.',
+ a:'소형 유동팬을 각 베드마다 균일하게 설치하여 기류를 발생시키며, 적절한 기류는 작물 군락의 광합성을 촉진한다. 유동팬의 용량·위치·개수를 주기적으로 점검해야 한다.',
+ k:['각 베드마다 균일','기류 발생','광합성 촉진','용량·위치·개수 점검'],
+ s:['기류를 발생시키기 위해 소형 유동팬을 각 베드마다 균일하게 설치하며, 적절한 기류의 발생은 작물 군락의 광합성을 촉진시킬 수 있다.','수직농장 내에 적절한 공기 흐름을 조성하기 위해 유동팬의 용량·위치·개수를 주기적으로 점검해야 한다.']},
+{l:14,p:3,q:'농업에서 사용하는 광센서의 종류를 쓰고, 각각 무엇을 측정하는지 쓰시오.',
+ a:'조도계는 380~720nm의 조도(lux), 일사량계(pyranometer)는 300~3,000nm의 일사량(W·m⁻²), 광양자 센서는 400~700nm의 광합성유효광량자속밀도(PPFD, μmol·m⁻²·s⁻¹)를 측정한다. 분광복사계는 파장별 광에너지를 측정해 광원의 광질 특성을 분석한다.',
+ k:['조도계 lux','일사량계 W·m⁻²','광양자 센서 PPFD','분광복사계 광질'],
+ s:['일반적으로 농업에서 사용하는 광센서의 종류에는 일사량 센서, 광양자 센서, 조도 센서 등이 있다.','표 3-6: 조도계 380~720nm lux / 일사량계 300~3,000nm W·m⁻² / 광양자 센서 400~700nm μmol·m⁻²·s⁻¹ / 분광복사계 용도별로 다름','분광복사계(spectroradiometer)는 광원으로부터 발생하는 파장별 광에너지의 크기를 측정할 수 있는 센서이다.']},
+{l:14,p:2,q:'열전대 온도센서의 구조와 원리를 쓰시오.',
+ a:'열전대는 서로 다른 두 도체의 양끝을 접합한 것으로, 양접합점에 온도차를 주면 회로에 전류가 흐르는 열전 현상을 이용해 온도를 측정한다.',
+ k:['서로 다른 두 도체','양끝 접합','온도차 → 전류','열전 현상'],
+ s:['열기전력을 이용한 열전대(thermocouples) 온도센서는 서로 다른 두 도체의 양끝을 접합한 것이다.','양접합점에 온도차를 주면 회로에 전류가 흐르는 성질인 열전(thermoelectricity)현상을 이용해 온도를 측정하는 센서이다.']},
+{l:14,p:2,q:'온습도 센서를 온습도 박스(백엽상)에 넣어 설치하는 이유를 쓰시오.',
+ a:'온습도 센서가 직사광선에 의해 가열되는 것을 방지하고, 높은 습도 혹은 미스트에 의해 젖는 것을 방지하기 위해서이다.',
+ k:['밀폐된 상자(백엽상)','직사광선 가열 방지','미스트에 젖는 것 방지'],
+ s:['온실 환경 조절을 위한 가장 기본적인 센서로서 일반적으로 온습도 박스(백엽상)라고 불리는 밀폐된 상자에 넣어 온실에 설치한다.','온습도 박스는 온습도 센서가 직사광선에 의해 가열되는 것을 방지하고 높은 습도 혹은 미스트에 의해 젖는 것을 방지해준다.']},
+{l:14,p:1,q:'복사온도계의 원리를 쓰시오.',
+ a:'모든 물체는 절대온도의 4제곱에 비례하여 복사에너지를 방출하는데, 이 원리를 이용하여 물체의 표면온도를 측정한다.',
+ k:['절대온도의 4제곱','복사에너지','표면온도'],
+ s:['복사온도계는 모든 물체는 절대온도의 4제곱에 비례하여 복사에너지를 방출하는 원리를 이용하여 물체의 표면온도를 측정하는 온도계이다.']},
+{l:9,p:1,q:'수증기압포차(VPD)를 정의하고, 식물에게 적당한 범위를 쓰시오.',
+ a:'현재 온실 공기의 수증기압과 그 온도에서의 포화수증기압의 차이이다. 0kPa이면 포화 상태이고 높을수록 건조하며, 식물에게 적당한 범위는 0.5~1.2kPa이다.',
+ k:['포화수증기압 − 현재 수증기압','0 = 포화','높을수록 건조','0.5~1.2kPa'],
+ s:['현재 온실 공기의 수증기압과 온도에서의 포화수증기압의 차이로 계산할 수 있다.','0kPa이면 공기 중의 수증기가 포화된 상태이고, 수증기압포차가 높을수록 건조한 상태이다.','식물에게 적당한 수증기압포차는 0.5-1.2kPa로 알려져 있다.']}
+];
+
 window.LECS = [
 {id:9,t:'공기 물성치와 습공기선도',s:[
  {h:'열과 관련된 물성치',b:[
@@ -475,10 +595,28 @@ let S={tab:'note',nl:0,star:false,ql:[],n:20,st:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
+
+// ---------- 서술형 ----------
+function essay(){
+  S.eo=S.eo||{};S.ed=S.ed||{};const f=S.ef||'all';
+  const list=window.ES.map((e,i)=>Object.assign({i},e)).filter(e=>f==='all'||(f==='p3'?e.p===3:f==='left'?!S.ed[e.i]:e.l===+f)).sort((a,b)=>b.p-a.p||a.l-b.l);
+  const done=Object.keys(S.ed).filter(k=>S.ed[k]).length;
+  const el=$('#essay');
+  el.innerHTML=`<p class="es-note">필기(밑줄·동그라미·별표)가 많은 내용 순으로 뽑은 <b>예상 서술형 ${window.ES.length}문제</b> · <span class="star">★★★</span> = 출제 가능성 가장 높음 · 외운 문제 ${done}/${window.ES.length}</p>
+  <div class="chips">${[['all','전체'],['p3','★★★만'],['left','아직 못 외운 것']].concat([9,10,11,12,13,14].map(n=>[String(n),n+'주차'])).map(([k,t])=>`<button class="chip ${f===k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div>
+  ${list.map(e=>`<div class="es ${S.ed[e.i]?'done':''}"><div class="meta"><span>${e.l}주차</span><span class="p">${'★'.repeat(e.p)}${'☆'.repeat(3-e.p)}</span></div>
+   <h3>Q. ${esc(e.q)}</h3>
+   ${S.eo[e.i]?`<div class="ans">${esc(e.a)}</div><div class="kw">${e.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+   <details><summary>📖 PPT 원문 보기</summary><ul>${e.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+   <div class="btns"><button data-o="${e.i}" class="${S.eo[e.i]?'on':''}">${S.eo[e.i]?'답안 가리기':'답안 보기'}</button><button data-d="${e.i}" class="${S.ed[e.i]?'on':''}">${S.ed[e.i]?'✔ 외웠어요':'외웠어요'}</button></div></div>`).join('')||'<p class="empty">다 외웠습니다 👏</p>'}`;
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.ef=b.dataset.f;save();essay();});
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.eo[b.dataset.o]=!S.eo[b.dataset.o];save();const y=window.scrollY;essay();window.scrollTo(0,y);});
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.ed[b.dataset.d]=!S.ed[b.dataset.d];save();const y=window.scrollY;essay();window.scrollTo(0,y);});
+}
 // ---------- tabs ----------
 function tab(t){S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';
-  if(t==='calc')calc(S.cm||'guide');else t==='note'?note():qhome();window.scrollTo(0,0);}
+  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';$('#essay').hidden=t!=='essay';
+  if(t==='calc')calc(S.cm||'guide');else if(t==='essay')essay();else t==='note'?note():qhome();window.scrollTo(0,0);}
 function calc(m){S.cm=m;save();document.querySelectorAll('#calc .seg button').forEach(b=>b.classList.toggle('on',b.dataset.c===m));
   $('#cgBox').hidden=m!=='guide';$('#cpBox').hidden=m!=='prac';
   if(m==='prac')prac();window.scrollTo(0,0);}
@@ -521,7 +659,7 @@ let kw='';
 function note(){
   const el=$('#note');
   el.innerHTML=`<div class="chips" id="nl"><button class="chip ${!S.nl?'on':''}" data-l="0">전체</button>${L.map(l=>`<button class="chip ${S.nl===l.id?'on':''}" data-l="${l.id}">${l.id}주차 ${esc(l.t)}</button>`).join('')}</div>
-  <div class="tool"><input class="search" id="kw" placeholder="검색 (예: VPD, 히트펌프, 광양자)" value="${esc(kw)}"><button class="tg ${S.star?'on':''}" id="st">★ 교수님 필기만</button></div>
+  <div class="tool"><input class="search" id="kw" placeholder="검색 (예: VPD, 히트펌프, 광양자)" value="${esc(kw)}"><button class="tg ${S.star?'on':''}" id="st">★ 필기만</button></div>
   <p class="legend">형광펜 = 핵심어 · <span class="star">★</span> = PPT에 필기된 내용(시험 예상)</p><div id="nb"></div>`;
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.nl=+b.dataset.l;save();note();});
   $('#st').onclick=()=>{S.star=!S.star;save();note();};
@@ -597,7 +735,7 @@ function result(){
   if(w.length)$('#re').onclick=()=>start(shuf(w.map(x=>x.q)),'틀린 문제 다시');
   $('#hm').onclick=()=>{R=null;qhome();};window.scrollTo(0,0);
 }
-tab(['quiz','calc'].includes(S.tab)?S.tab:'note');
+tab(['quiz','calc','essay'].includes(S.tab)?S.tab:'note');
 }
 </script>
 </body>
