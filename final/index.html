@@ -24,8 +24,8 @@ button,input{font:inherit;color:inherit}
 .ttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .ttl h1{margin:0;font-size:20px;font-weight:800}
 .ttl small{color:var(--sub);font-size:13px}
-.tabs{display:flex;gap:4px;margin-top:8px}
-.tabs button{flex:1;font-size:15px;white-space:nowrap;border:0;background:none;padding:10px 4px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;font-size:14px;letter-spacing:-.3px;white-space:nowrap;border:0;background:none;padding:10px 4px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
 .tabs button.on{color:var(--g);border-bottom-color:var(--g)}
 main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
@@ -38,7 +38,7 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
 </style>
 <header class="top"><div class="top-in">
   <div class="ttl"><h1>지상부환경관리</h1><small><a href="video.html" style="color:inherit;font-weight:800">🎬 강의 영상</a> · <a href="../" style="color:inherit">중간고사 앱</a></small></div>
-  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="essay">✍️ 서술형</button><button data-tab="calc">🧮 계산</button></div>
+  <div class="tabs"><button data-tab="note" class="on">📒 정리본</button><button data-tab="quiz">🧩 퀴즈</button><button data-tab="ppq">📌 PPT</button><button data-tab="essay">✍️ 서술형</button><button data-tab="calc">🧮 계산</button></div>
 </div></header>
 
 <style>
@@ -79,6 +79,20 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 .mlab{font-size:13px;font-weight:900;color:var(--g);margin:2px 0 6px}
 .es-note{font-size:13px;color:var(--sub);margin:6px 0}
 </style>
+<style>
+.pq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.pq .meta{font-size:13px;font-weight:800;color:var(--g);display:flex;gap:8px;flex-wrap:wrap}
+.pq .dup{color:#fff;background:var(--red);border-radius:8px;padding:1px 8px}
+.pq h3{font-size:17px;margin:6px 0 10px;line-height:1.5}
+.pq ol{list-style:none;margin:0;padding:0}
+.pq li{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:15px;font-weight:600}
+.pq li.ok{border-color:var(--g);background:#e8f5e9;font-weight:900}
+.pq li.ok:after{content:"  ✔ 정답";color:var(--g)}
+.pq .ex{white-space:pre-line;font-size:14px;line-height:1.6;color:#333;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.pq .rv{width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:1.5px solid var(--g);background:#fff;color:var(--g);font-weight:900;font-size:15px}
+.pq-top{display:flex;gap:8px;margin:8px 0}.pq-top button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
+.pq-top button.on{background:var(--g);color:#fff;border-color:var(--g)}
+</style>
 <main id="note"></main>
 
 <style>
@@ -116,6 +130,7 @@ mark{background:var(--hi);color:var(--hiink);border-radius:3px}
 .link{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13.5px;display:block;margin:16px auto 0;min-height:44px}
 </style>
 <main id="quiz" hidden></main>
+<main id="ppq" hidden></main>
 <main id="essay" hidden></main>
 <style>
 #calc,#pest{max-width:none;padding:0}
@@ -597,6 +612,23 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
 
+
+// ---------- PPT 문제 (자료 그대로) ----------
+function ppq(){
+  S.pr=S.pr||{};const hide=!!S.ph;
+  const P=Q.filter(q=>q.pp);
+  const el=$('#ppq');
+  el.innerHTML=`<p class="es-note">9~14주차 PPT에 나온 퀴즈 <b>${P.length}문제</b>를 문제·보기 순서·정답 모두 <b>PPT 그대로</b> 모았습니다. 시험에 똑같이 나올 수 있으니 통째로 외우세요.</p>
+  <div class="pq-top"><button class="${!hide?'on':''}" id="ph0">정답 보이기</button><button class="${hide?'on':''}" id="ph1">정답 가리기(연습)</button></div>
+  <div class="pq-top"><button id="pgo" style="background:var(--g);color:#fff;border-color:var(--g)">🧩 PPT 문제 실전으로 풀기 (${P.length})</button></div>
+  ${P.map((q,n)=>{const show=!hide||S.pr[q.id];const dup=P.some(o=>o!==q&&o.o.join('|')===q.o.join('|'));
+   return `<div class="pq"><div class="meta"><span>${q.l}주차 PPT 퀴즈 ${n+1}</span>${dup?'<span class="dup">13·14주차 똑같은 문제</span>':''}</div>
+   <h3>Q. ${esc(q.q)}</h3><ol>${q.o.map((o,k)=>`<li class="${show&&k===q.a?'ok':''}">(${'가나다라'[k]}) ${esc(o)}</li>`).join('')}</ol>
+   ${show?`<div class="ex">정답: (${'가나다라'[q.a]}) ${esc(q.o[q.a])}\n${esc(q.e)}</div>`:`<button class="rv" data-r="${q.id}">정답 보기</button>`}</div>`;}).join('')}`;
+  $('#ph0').onclick=()=>{S.ph=0;S.pr={};save();ppq();};$('#ph1').onclick=()=>{S.ph=1;S.pr={};save();ppq();};
+  $('#pgo').onclick=()=>{tab('quiz');start(Q.filter(q=>q.pp),'PPT 문제');};
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.pr[b.dataset.r]=1;save();const y=window.scrollY;ppq();window.scrollTo(0,y);});
+}
 // ---------- 서술형 ----------
 function essay(){
   S.eo=S.eo||{};S.ed=S.ed||{};const f=S.ef||'all';
@@ -617,8 +649,8 @@ function essay(){
 }
 // ---------- tabs ----------
 function tab(t){S.tab=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';$('#essay').hidden=t!=='essay';
-  if(t==='calc')calc(S.cm||'guide');else if(t==='essay')essay();else t==='note'?note():qhome();window.scrollTo(0,0);}
+  $('#note').hidden=t!=='note';$('#quiz').hidden=t!=='quiz';$('#calc').hidden=t!=='calc';$('#essay').hidden=t!=='essay';$('#ppq').hidden=t!=='ppq';
+  if(t==='calc')calc(S.cm||'guide');else if(t==='essay')essay();else if(t==='ppq')ppq();else t==='note'?note():qhome();window.scrollTo(0,0);}
 function calc(m){S.cm=m;save();document.querySelectorAll('#calc .seg button').forEach(b=>b.classList.toggle('on',b.dataset.c===m));
   $('#cgBox').hidden=m!=='guide';$('#cpBox').hidden=m!=='prac';
   if(m==='prac')prac();window.scrollTo(0,0);}
@@ -737,7 +769,7 @@ function result(){
   if(w.length)$('#re').onclick=()=>start(shuf(w.map(x=>x.q)),'틀린 문제 다시');
   $('#hm').onclick=()=>{R=null;qhome();};window.scrollTo(0,0);
 }
-tab(['quiz','calc','essay'].includes(S.tab)?S.tab:'note');
+tab(['quiz','calc','essay','ppq'].includes(S.tab)?S.tab:'note');
 }
 </script>
 </body>
