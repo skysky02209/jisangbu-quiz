@@ -92,12 +92,15 @@ function hl(html,q){if(!q)return html;const r=new RegExp('('+q.replace(/[.*+?^${
 function note(){
  m.innerHTML=`<p class="note-tip"><span class="star">★</span> = 교수님이 수업 중 말씀하신 것(빨간 필기·시험범위 메모) · <span class="prof">「교수님: …」</span> = 필기 원문. 시험 범위는 <b>광부터 ~ 저장방법</b>까지.</p>
  <div class="chips" id="nc">${uchips(S.nu?[S.nu]:[],'n')}</div>
+ <button class="chip ${S.prof?'on':''}" id="np" style="margin-top:8px;width:100%;border-color:var(--red);${S.prof?'background:var(--red);':'color:var(--red);'}">★ 교수님이 말한 것만 보기 ${S.prof?'(켜짐)':''}</button>
  <input class="search" id="ns" placeholder="검색 (예: 에틸렌, 붕소, 내습성)" value="${esc(S.ns||'')}"><div id="nb"></div>`;
  m.querySelectorAll('#nc .chip').forEach(b=>b.onclick=()=>{S.nu=+b.dataset.n;save();note();});
+ $('#np').onclick=()=>{S.prof=!S.prof;save();note();};
  $('#ns').oninput=e=>{S.ns=e.target.value;save();nbody();};nbody();}
 function nbody(){const q=(S.ns||'').trim();let out='';
- L.filter(l=>!S.nu||l.id===S.nu).forEach(l=>{const secs=l.s.filter(s=>!q||(s.h+s.b.join(' ')).replace(/<[^>]+>/g,'').toLowerCase().includes(q.toLowerCase()));if(!secs.length)return;
-  out+=`<div class="unit-h"><b>${l.id}단원</b><h2>${esc(l.t)}</h2></div>`+secs.map(s=>`<details class="sec" ${q||S.nu?'open':''}><summary>${fmtNote(s.h)}</summary><ul>${s.b.map(x=>`<li>${hl(fmtNote(x),q)}</li>`).join('')}</ul></details>`).join('');});
+ const pf=b=>!S.prof||/★|「/.test(b);
+ L.filter(l=>!S.nu||l.id===S.nu).forEach(l=>{const secs=l.s.map(s=>({h:s.h,b:s.b.filter(pf)})).filter(s=>s.b.length).filter(s=>!q||(s.h+s.b.join(' ')).replace(/<[^>]+>/g,'').toLowerCase().includes(q.toLowerCase()));if(!secs.length)return;
+  out+=`<div class="unit-h"><b>${l.id}단원</b><h2>${esc(l.t)}</h2></div>`+secs.map(s=>`<details class="sec" ${q||S.nu||S.prof?'open':''}><summary>${fmtNote(s.h)}</summary><ul>${s.b.map(x=>`<li>${hl(fmtNote(x),q)}</li>`).join('')}</ul></details>`).join('');});
  $('#nb').innerHTML=out||'<p class="lbl">검색 결과가 없습니다.</p>';}
 // ── 4지선다
 function acc(u){let c=0,w=0;Q.filter(q=>!u||q.u===u).forEach(q=>{const s=S.st[q.id];if(s){c+=s.c;w+=s.w;}});return {c,w,p:c+w?Math.round(c/(c+w)*100):null};}
