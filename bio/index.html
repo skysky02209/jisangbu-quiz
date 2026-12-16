@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>생명산업과 식량의 미래 · 4지선다 + 서술형</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--g:#2e7d32;--gl:#e8f5e9;--bg:#f5f7f3;--card:#fff;--ink:#1c261e;--sub:#5d6b60;--line:#e0e7e1;--red:#d23c3c;--redl:#fdeaea;--hi:#fff3b0;--hiink:#5a4500;--ok:#2e7d32;--okl:#e3f4e4}
+@media (prefers-color-scheme:dark){:root{--g:#6cc070;--gl:#1b2e1d;--bg:#0f1511;--card:#182019;--ink:#e5eee6;--sub:#9aaa9d;--line:#28332a;--red:#f07070;--redl:#3a2020;--hi:#4a3f12;--hiink:#f6e3a0;--ok:#6cc070;--okl:#1b2e1d}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px 0}
+.ttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ttl h1{margin:0;font-size:18px;font-weight:800;white-space:nowrap}.ttl small{color:var(--sub);font-size:13px}
+.tabs{display:flex;gap:2px;margin-top:8px}
+.tabs button{flex:1;font-size:15px;border:0;background:none;padding:10px 4px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:var(--g);border-bottom-color:var(--g)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 80px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;flex-wrap:wrap}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px;white-space:nowrap}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.lbl{font-size:13px;color:var(--sub);font-weight:700;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:800;font-size:16px;padding:14px;cursor:pointer;min-height:50px;margin-top:8px}
+.btn.sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.prog-row{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+/* note */
+.unit-h{display:flex;gap:8px;align-items:baseline;margin:22px 0 6px}.unit-h b{color:var(--g);font-size:13px}.unit-h h2{margin:0;font-size:19px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.sec summary{padding:13px 14px;font-weight:800;cursor:pointer;list-style:none}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec ul{margin:0;padding:0 14px 12px 30px}details.sec li{margin:5px 0}
+.star{color:var(--red)}
+.prof{color:var(--red);font-weight:700}
+mark{background:var(--hi);color:var(--hiink);border-radius:3px}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;margin-top:8px}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);font-weight:700}
+.qbar{height:5px;background:var(--line);border-radius:9px;margin:6px 0 12px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--g)}
+.qq{font-size:18px;font-weight:800;line-height:1.5;margin:4px 0 14px}
+.op{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:16px;min-height:52px;align-items:flex-start}
+.op .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gl);color:var(--g);font-weight:800;display:grid;place-items:center;font-size:14px}
+.op.ok{border-color:var(--ok);background:var(--okl)}.op.no{border-color:var(--red);background:var(--redl)}
+.op[disabled]{cursor:default}
+.exp{border-radius:14px;padding:13px 14px;margin-top:10px;font-size:15px}
+.exp.ok{background:var(--okl)}.exp.no{background:var(--redl)}
+.exp b{display:block;margin-bottom:4px}
+.exp .src{display:block;font-size:12px;color:var(--sub);margin-bottom:2px;font-weight:700}
+.wl{padding-left:18px}.wl li{margin:8px 0}.wl small{display:block;color:var(--sub)}
+.big{font-size:44px;font-weight:900;color:var(--g);text-align:center;margin:6px 0 0}
+/* flash */
+.fc{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;user-select:none;padding:22px}
+.fc .f{font-size:21px;font-weight:800}.fc .b{font-size:17px;line-height:1.7;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line);color:var(--ink)}
+.fc .hint{font-size:13px;color:var(--sub);margin-top:14px}
+.fcl{display:grid;gap:8px}.fcl .card{margin:0;padding:12px 14px}.fcl b{display:block}.fcl span{font-size:14.5px;color:var(--sub)}
+.knw{display:inline-block;font-size:12px;font-weight:800;color:var(--ok);margin-left:6px}
+.note-tip{font-size:13.5px;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.kwc{display:inline-block;background:var(--hi);color:var(--hiink);border-radius:6px;padding:2px 8px;margin:3px 4px 0 0;font-weight:700;font-size:14px}
+textarea.search{font:inherit;resize:vertical}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="ttl"><h1>생명산업과 식량의 미래</h1><small>한만필 교수님 · 강의자료 4~8</small></div>
+ <div class="tabs"><button data-t="quiz">🧩 4지선다</button><button data-t="card">✍️ 서술형</button></div>
+</div></header>
+<main id="m"></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const U=window.UNITS,Q=window.QS.map((q,i)=>Object.assign({id:i},q)),F=window.ES.map((c,i)=>Object.assign({id:i},c));
+const KEY='bio_final_v1';
+let S={t:'quiz',st:{},kn:{},qu:[],fu:[],nu:0,ns:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const m=$('#m');
+function tab(t){S.t=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ t==='quiz'?qhome():chome();window.scrollTo(0,0);}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const uchips=(sel,attr)=>`<button class="chip ${!sel.length?'on':''}" data-${attr}="0">전체</button>`+Object.keys(U).map(k=>`<button class="chip ${sel.includes(+k)?'on':''}" data-${attr}="${k}">${k}. ${U[k]}</button>`).join('');
+function toggleSel(arr,v){v=+v;if(!v)return [];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);return arr;}
+// ── 4지선다
+function acc(u){let c=0,w=0;Q.filter(q=>!u||q.u===u).forEach(q=>{const s=S.st[q.id];if(s){c+=s.c;w+=s.w;}});return {c,w,p:c+w?Math.round(c/(c+w)*100):null};}
+const weak=()=>Q.filter(q=>{const s=S.st[q.id];return s&&s.last===0;});
+const pool=()=>Q.filter(q=>!S.qu.length||S.qu.includes(q.u));
+let R=null;
+function qhome(){const a=acc(),wk=weak();
+ m.innerHTML=`<div class="card"><div class="lbl" style="margin-top:0">단원별 정답률 (전체 ${Q.length}문제)</div>${Object.keys(U).map(k=>{const x=acc(+k),n=Q.filter(q=>q.u==k).length;return `<div class="prog-row"><span>${k}. ${U[k]} <small style="color:var(--sub)">${n}</small></span><div class="bar"><i style="width:${x.p||0}%"></i></div><span>${x.p==null?'–':x.p+'%'}</span></div>`}).join('')}</div>
+ <div class="lbl">범위 고르기</div><div class="chips" id="qc">${uchips(S.qu,'q')}</div>
+ <button class="btn" id="g50">📝 실전 모의고사 30문제 (랜덤)</button>
+ <div class="row"><button class="btn sub" id="g20">20문제 빠르게</button><button class="btn sub" id="gall">선택 범위 전부 (${pool().length})</button></div>
+ <button class="btn sub" id="gw" ${wk.length?'':'disabled style="opacity:.5"'}>❌ 틀린 문제만 다시 (${wk.length})</button>
+ <p class="lbl" style="font-weight:500">보기 순서는 매번 섞입니다. 해설은 모두 강의자료 원문(괄호 = 자료 번호·장)입니다. 문제 선정은 예상입니다.</p>`;
+ m.querySelectorAll('#qc .chip').forEach(b=>b.onclick=()=>{S.qu=toggleSel(S.qu,b.dataset.q);save();qhome();});
+ $('#g50').onclick=()=>start(shuf(pool()).slice(0,30),'모의고사');
+ $('#g20').onclick=()=>start(shuf(pool()).slice(0,20),'20문제');
+ $('#gall').onclick=()=>start(shuf(pool()),'전체');
+ $('#gw').onclick=()=>wk.length&&start(shuf(wk),'오답 복습');}
+function start(list,label){R={list:list.map(q=>({q,ord:shuf([0,1,2,3])})),i:0,ans:[],label};draw();}
+function draw(){const it=R.list[R.i],q=it.q,done=R.ans[R.i]!=null;
+ m.innerHTML=`<div class="qtop"><span>${R.label} · ${q.u}. ${U[q.u]}</span><span>${R.i+1} / ${R.list.length}</span></div><div class="qbar"><i style="width:${(R.i+(done?1:0))/R.list.length*100}%"></i></div>
+ <div class="qq">${esc(q.q)}</div>
+ ${it.ord.map((k,n)=>`<button class="op" data-k="${k}"><span class="n">${n+1}</span><span>${esc(q.o[k])}</span></button>`).join('')}
+ <div id="ex"></div><div class="row" style="margin-top:6px"><button class="btn sub" id="qx">그만</button><button class="btn" id="qn" style="${done?'':'visibility:hidden'}">${R.i+1<R.list.length?'다음 →':'결과 보기'}</button></div>`;
+ m.querySelectorAll('.op').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ $('#qx').onclick=()=>R.ans.filter(x=>x!=null).length?result():qhome();
+ $('#qn').onclick=()=>{R.i+1<R.list.length?(R.i++,draw()):result();window.scrollTo(0,0);};
+ if(done)show();}
+function pick(k){if(R.ans[R.i]!=null)return;const q=R.list[R.i].q,ok=k===0;R.ans[R.i]=k;
+ const s=S.st[q.id]||{c:0,w:0};ok?s.c++:s.w++;s.last=ok?1:0;S.st[q.id]=s;save();show();$('#qn').style.visibility='visible';}
+function show(){const q=R.list[R.i].q,k=R.ans[R.i],ok=k===0;
+ m.querySelectorAll('.op').forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v===0)b.classList.add('ok');else if(v===k)b.classList.add('no');});
+ $('#ex').innerHTML=`<div class="exp ${ok?'ok':'no'}"><b>${ok?'⭕ 정답!':'❌ 정답: '+esc(q.o[0])}</b><span class="src">📄 강의자료 원문</span>${esc(q.e)}</div>`;}
+function result(){const a=R.list.map((it,i)=>({q:it.q,k:R.ans[i]})).filter(x=>x.k!=null),c=a.filter(x=>x.k===0).length,w=a.filter(x=>x.k!==0);
+ m.innerHTML=`<div class="card" style="text-align:center"><div class="lbl" style="margin:0">${R.label} 결과</div><div class="big">${c} / ${a.length}</div><div style="color:var(--sub)">${a.length?Math.round(c/a.length*100):0}점 (100점 환산)</div></div>
+ ${w.length?`<div class="card"><b>틀린 문제 ${w.length}개</b><ul class="wl">${w.map(x=>`<li>${esc(x.q.q)}<small>정답: ${esc(x.q.o[0])} · ${esc(x.q.e)}</small></li>`).join('')}</ul></div>`:''}
+ <div class="row">${w.length?`<button class="btn" id="rw">틀린 것만 다시</button>`:''}<button class="btn sub" id="rh">처음으로</button></div>`;
+ if(w.length)$('#rw').onclick=()=>start(shuf(w.map(x=>x.q)),'오답 복습');$('#rh').onclick=qhome;}
+// ── 서술형
+let C=null;
+const fpool=()=>F.filter(c=>!S.fu.length||S.fu.includes(c.u));
+function chome(){const p=fpool(),kn=p.filter(c=>S.kn[c.id]).length;
+ m.innerHTML=`<div class="lbl" style="margin-top:0">서술형 ${F.length}문제 — 키워드를 먼저 떠올려 쓰고, 정답을 펼쳐 확인하세요</div>
+ <div class="chips" id="cc">${uchips(S.fu,'c')}</div>
+ <div class="card"><div class="prog-row" style="grid-template-columns:90px 1fr 60px"><span>쓸 수 있음</span><div class="bar"><i style="width:${p.length?kn/p.length*100:0}%"></i></div><span>${kn}/${p.length}</span></div></div>
+ <button class="btn" id="cs">✍️ 한 문제씩 연습 (못 쓴 것부터)</button>
+ <div class="lbl">전체 보기</div>${p.map(c=>`<details class="sec"><summary>${esc(c.q)}${S.kn[c.id]?'<span class="knw">⭕</span>':''}</summary><div style="padding:0 14px 12px"><div class="lbl" style="margin-top:0">꼭 넣을 키워드</div>${c.k.map(x=>`<span class="kwc">${esc(x)}</span>`).join('')}<div class="lbl">정답 (강의자료 원문)</div><div>${esc(c.a)}</div></div></details>`).join('')}`;
+ m.querySelectorAll('#cc .chip').forEach(b=>b.onclick=()=>{S.fu=toggleSel(S.fu,b.dataset.c);save();chome();});
+ $('#cs').onclick=()=>{const l=p.filter(c=>!S.kn[c.id]);cstart(shuf(l.length?l:p));};}
+function cstart(l){C={l,i:0,st:0};cdraw();}
+function cdraw(){if(C.i>=C.l.length){m.innerHTML=`<div class="card" style="text-align:center"><div class="big">끝! 🎉</div><p>${C.l.length}문제를 연습했습니다.</p></div><button class="btn" id="cb">서술형 목록으로</button>`;$('#cb').onclick=chome;return;}
+ const c=C.l[C.i];
+ m.innerHTML=`<div class="qtop"><span>${c.u}. ${U[c.u]}</span><span>${C.i+1} / ${C.l.length}</span></div><div class="qbar"><i style="width:${C.i/C.l.length*100}%"></i></div>
+ <div class="qq">${esc(c.q)}</div>
+ <textarea id="ta" class="search" rows="5" placeholder="여기에 답을 써 보세요 (키워드 위주)"></textarea>
+ ${C.st>=1?`<div class="exp ok"><b>꼭 넣을 키워드</b>${c.k.map(x=>`<span class="kwc">${esc(x)}</span>`).join('')}</div>`:''}
+ ${C.st>=2?`<div class="exp ok"><span class="src">📄 정답 (강의자료 원문)</span>${esc(c.a)}</div>`:''}
+ ${C.st<2?`<button class="btn" id="cn">${C.st===0?'🔑 키워드 보기':'📄 정답 보기'}</button>`:`<div class="row"><button class="btn sub" id="c0">❌ 아직</button><button class="btn" id="c1">⭕ 쓸 수 있다</button></div>`}
+ <button class="btn sub" id="cx">그만</button>`;
+ const ta=$('#ta');ta.value=C.draft||'';ta.oninput=e=>C.draft=e.target.value;
+ if(C.st<2)$('#cn').onclick=()=>{C.st++;cdraw();};
+ else{const nx=v=>{if(v)S.kn[c.id]=1;else delete S.kn[c.id];save();C.i++;C.st=0;C.draft='';cdraw();};$('#c0').onclick=()=>nx(0);$('#c1').onclick=()=>nx(1);}
+ $('#cx').onclick=chome;}
+tab(S.t==='card'?'card':'quiz');
+</script>
+</body>
+</html>
