@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>토양비료 기말 연습</title>
+<style>
+:root{--g:#8a3b12;--gl:#fbeee4;--bg:#faf7f3;--card:#fff;--ink:#22201e;--sub:#6b625a;--line:#e8ded4;--red:#d23c3c;--redl:#fdeaea;--ok:#2e7d32;--okl:#e3f4e4;--hi:#fff3b0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:10;background:rgba(250,247,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px 0}
+.ttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ttl h1{margin:0;font-size:19px;font-weight:800;white-space:nowrap}.ttl small{color:var(--sub);font-size:12.5px;text-align:right}
+.tabs{display:flex;gap:2px;margin-top:8px}
+.tabs button{flex:1;font-size:15px;border:0;background:none;padding:10px 2px 11px;font-weight:800;color:var(--sub);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:var(--g);border-bottom-color:var(--g)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:800;font-size:16px;padding:14px;cursor:pointer;min-height:50px;margin-top:8px}
+.btn.sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.lbl{font-size:13px;color:var(--sub);font-weight:700;margin:14px 0 6px}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);font-weight:700}
+.qq{font-size:18px;font-weight:800;line-height:1.5;margin:6px 0 10px}
+.photo{width:100%;max-height:340px;object-fit:contain;background:#111;border-radius:14px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip.ok{background:var(--okl);border-color:var(--ok);color:var(--ok)}
+.chip.no{background:var(--redl);border-color:var(--red);color:var(--red)}
+.tpl{background:#fffaf0;border:1.5px solid #f0d9a8;border-radius:14px;padding:14px;line-height:2.3;font-size:16px}
+.tpl input{border:0;border-bottom:2px solid #c9a36b;background:#fff;border-radius:6px 6px 0 0;padding:2px 6px;width:9em;font-weight:700}
+.tpl input.w{width:100%;display:block;margin:2px 0 4px}
+.tpl input.good{border-color:var(--ok);background:var(--okl)}.tpl input.bad{border-color:var(--red);background:var(--redl)}
+.exp{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px;background:var(--okl)}
+.exp.no{background:var(--redl)}
+.exp b.h{display:block;margin-bottom:4px}
+.ans{color:#0f5d2a;font-weight:700}
+.kwc{display:inline-block;background:var(--hi);border-radius:6px;padding:2px 8px;margin:3px 4px 0 0;font-weight:700;font-size:14px}
+.bagwrap{display:flex;justify-content:center;background:#f1ebe4;border-radius:14px;padding:10px}
+.bagwrap img{max-height:380px;max-width:100%;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid label{font-size:13px;font-weight:800;color:var(--sub)}
+.grid input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:18px;font-weight:800;text-align:center}
+.grid input.good{border-color:var(--ok);background:var(--okl)}.grid input.bad{border-color:var(--red);background:var(--redl)}
+.src{font-size:12px;color:var(--sub);text-align:center;margin-top:4px}
+.big{font-size:44px;font-weight:900;color:var(--g);text-align:center}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:16px;resize:vertical}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0}
+details summary{padding:12px 14px;font-weight:800;cursor:pointer}
+.note{font-size:13.5px;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="ttl"><h1>토양비료 기말 연습</h1><small>김규현 교수님 · 12.17(목)</small></div>
+ <div class="tabs"><button data-t="ph">📷 결핍 사진</button><button data-t="bag">🧾 비료 포대</button><button data-t="es">✍️ 서술형</button></div>
+</div></header>
+<main id="m"></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const m=$('#m'),EL=window.EL,PH=window.PH,BAGS=window.BAGS,ES=window.ES;
+const KEY='tb_practice_v1';let S={t:'ph',ph:{},bag:{},es:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+function tab(t){S.t=t;save();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));(t==='ph'?phHome:t==='bag'?bagHome:esHome)();scrollTo(0,0);}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const hit=(v,kws)=>!!v&&kws.some(k=>v.replace(/\s/g,'').includes(k.replace(/\s/g,'')));
+
+// ── 결핍 사진 + 답안 템플릿
+let R=null;
+function phHome(){const done=Object.keys(S.ph).length,ok=Object.values(S.ph).filter(x=>x).length;
+ m.innerHTML=`<div class="note">📷 사진은 모두 <b>12차시 PPT</b>의 결핍 사진입니다(원소 이름이 적힌 글자는 잘라냈습니다). ① 원소 고르기 → ② 상엽/하엽 고르기 → ③ <b>서술형 답안 템플릿</b>의 빈칸 채우기 → 정답 비교.</div>
+ <div class="card"><b>푼 사진 ${done} / ${PH.length}</b> · 원소·부위 맞힘 ${ok}</div>
+ <button class="btn" id="go">📷 사진 연습 시작 (랜덤 ${PH.length}장)</button>
+ <button class="btn sub" id="go2">⭐ 교수님이 말한 쉬운 사진만 (인·칼슘)</button>
+ <div class="lbl">하엽/상엽 규칙</div><div class="card" style="font-size:15px">⬇️ <b>하엽(노엽)</b> = 이동 쉬움 <b>N · P · K · Mg · S</b><br>⬆️ <b>상엽(신엽·생장점)</b> = 이동 어려움 <b>Ca · Fe · Cu · Zn · Mo · Mn · B</b><br><span style="color:var(--sub)">황(S)은 어린잎 포함 전체가 균일하게 노랗게</span></div>`;
+ $('#go').onclick=()=>phStart(shuf(PH));$('#go2').onclick=()=>phStart(shuf(PH.filter(p=>p.e==='P'||p.e==='Ca')));}
+function phStart(l){R={l,i:0,st:0,el:null,pt:null,v:{}};phDraw();}
+function phDraw(){if(R.i>=R.l.length){m.innerHTML=`<div class="card" style="text-align:center"><div class="big">끝! 🎉</div><p>${R.l.length}장을 연습했습니다.</p></div><button class="btn" id="b">처음으로</button>`;$('#b').onclick=phHome;return;}
+ const p=R.l[R.i],E=EL[p.e];
+ let h=`<div class="qtop"><span>결핍 사진 연습</span><span>${R.i+1} / ${R.l.length}</span></div>
+ <div class="qq">이 사진은 무슨 원소 결핍일까? <span style="font-size:14px;color:var(--sub)">(${esc(p.cap)})</span></div>
+ <img class="photo" src="img/${p.img}" alt="결핍 사진">
+ <div class="lbl">① 부족한 원소</div><div class="chips" id="els">${Object.keys(EL).map(k=>`<button class="chip ${R.el===k?(k===p.e?'ok':'no'):(R.el&&k===p.e?'ok':'')}" data-k="${k}">${k}</button>`).join('')}</div>`;
+ if(R.el){h+=`<div class="lbl">② 증상이 먼저 나타나는 부위</div><div class="chips" id="pts">${['하엽','상엽','전체'].map(k=>`<button class="chip ${R.pt===k?(k===E.part?'ok':'no'):(R.pt&&k===E.part?'ok':'')}" data-k="${k}">${k}${k==='하엽'?' (노엽)':k==='상엽'?' (신엽·생장점)':' (균일)'}</button>`).join('')}</div>`;}
+ if(R.pt){h+=`<div class="exp ${R.el===p.e&&R.pt===E.part?'':'no'}"><b class="h">${R.el===p.e&&R.pt===E.part?'⭕ 맞았습니다':'❌ 정답'}: ${E.n} 결핍 · ${E.part}</b>이동성이 ${E.mob==='쉽'?'쉬운':'어려운'} 원소 → ${E.part==='하엽'?'늙은 잎의 양분이 어린 잎으로 옮겨가 하엽부터':E.part==='상엽'?'생장이 왕성한 어린 조직(상엽·생장점)부터':'어린잎을 포함한 전체가 균일하게'}</div>
+ <div class="lbl">③ 서술형 답안 템플릿 — 빈칸을 채워 보세요</div>
+ <div class="tpl">"사진의 증상은 <input id="v1" placeholder="원소" value="${esc(R.v.v1||'')}"> 결핍으로 판단된다. 증상이 <input id="v2" placeholder="하엽/상엽" value="${esc(R.v.v2||'')}">에 나타난 이유는 이 원소의 식물체 내 이동성이 <input id="v3" placeholder="쉽/어렵" style="width:5em" value="${esc(R.v.v3||'')}">기 때문이다. 이 원소는 <input class="w" id="v4" placeholder="생리작용 (예: 엽록소 구성, 세포벽 …)" value="${esc(R.v.v4||'')}">에 관여하므로 결핍되면 <input class="w" id="v5" placeholder="대사·생육 장애" value="${esc(R.v.v5||'')}">가 나타난다. 사진에서는 <input class="w" id="v6" placeholder="보이는 특징" value="${esc(R.v.v6||'')}">한 특징이 관찰된다."</div>
+ ${R.st?'':'<button class="btn" id="chk">✅ 채점하고 정답 보기</button>'}`;}
+ if(R.st){h+=`<div class="exp"><b class="h">📄 모범 답안 (12차시 PPT 원문)</b>"사진의 증상은 <span class="ans">${E.n}</span> 결핍으로 판단된다. 증상이 <span class="ans">${E.part==='전체'?'어린잎을 포함한 전체':E.part}</span>에 나타난 이유는 이 원소의 식물체 내 이동성이 <span class="ans">${E.mob}</span>기 때문이다. 이 원소는 <span class="ans">${esc(E.role)}</span>에 관여하므로 결핍되면 <span class="ans">${esc(E.harm)}</span>가 나타난다. 사진에서는 <span class="ans">${esc(E.feat)}</span>한 특징이 관찰된다."</div>
+ <div class="lbl">꼭 들어가야 할 키워드</div>${[...E.kw.role,...E.kw.feat].map(k=>`<span class="kwc">${esc(k)}</span>`).join('')}
+ <button class="btn" id="nx">${R.i+1<R.l.length?'다음 사진 →':'결과'}</button>`;}
+ h+=`<button class="btn sub" id="qx">그만</button>`;m.innerHTML=h;
+ m.querySelectorAll('#els .chip').forEach(b=>b.onclick=()=>{if(R.el)return;R.el=b.dataset.k;phDraw();});
+ m.querySelectorAll('#pts .chip').forEach(b=>b.onclick=()=>{if(R.pt)return;R.pt=b.dataset.k;S.ph[R.i+':'+p.img]=(R.el===p.e&&R.pt===E.part);save();phDraw();});
+ ['v1','v2','v3','v4','v5','v6'].forEach(id=>{const el=$('#'+id);if(el)el.oninput=e=>R.v[id]=e.target.value;});
+ if(R.st)grade(p,E);
+ const c=$('#chk');if(c)c.onclick=()=>{R.st=1;phDraw();};
+ const n=$('#nx');if(n)n.onclick=()=>{R.i++;R.st=0;R.el=null;R.pt=null;R.v={};phDraw();scrollTo(0,0);};
+ $('#qx').onclick=phHome;}
+function grade(p,E){const sym=p.e.toLowerCase(),nm=E.n.split(' ')[0];
+ const chk={v1:v=>v&&(v.includes(nm)||v.toLowerCase().replace(/[^a-z]/g,'')===sym),v2:v=>v&&v.includes(E.part==='전체'?'전체':E.part),v3:v=>v&&v.includes(E.mob),v4:v=>hit(v,E.kw.role),v5:v=>hit(v,E.kw.harm),v6:v=>hit(v,E.kw.feat)};
+ Object.entries(chk).forEach(([id,f])=>{const el=$('#'+id);if(el){el.classList.add(f(el.value)?'good':'bad');el.readOnly=true;}});}
+
+// ── 비료 포대
+function bagSVG(d){return `<svg viewBox="0 0 240 320" width="230" role="img" aria-label="비료 포대 라벨 그림"><path d="M30 20 Q120 0 210 20 L222 290 Q120 312 18 290 Z" fill="#f4f1ea" stroke="#b9b2a6" stroke-width="3"/><rect x="40" y="40" width="160" height="34" rx="6" fill="${d.c}"/><text x="120" y="63" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${esc(d.t)}</text><text x="120" y="125" text-anchor="middle" font-size="38" font-weight="900" fill="${d.c}">${esc(d.big)}</text><text x="120" y="152" text-anchor="middle" font-size="14" fill="#555">${esc(d.sub||'')}</text><text x="120" y="190" text-anchor="middle" font-size="13" fill="#888">보증성분 (N-P-K)</text><line x1="50" y1="205" x2="190" y2="205" stroke="#ccc"/><text x="120" y="255" text-anchor="middle" font-size="15" font-weight="700" fill="#444">실중량 20kg</text></svg>`;}
+let B=null;
+function bagHome(){m.innerHTML=`<div class="note">🧾 <b>사진 2장은 교수님 PPT(9차시) 원본</b>입니다. 나머지 6장은 이 환경에서 인터넷 사진을 내려받을 수 없어서, <b>PPT 9차시에 나온 실제 비료 수치</b>로 포대 라벨을 그려 만들었습니다(그림에 "그린 라벨" 표시). 요소 46·염화가리 60은 PPT 밖 일반 표기입니다.<br>읽는 법: 숫자 순서 = <b>N-P-K</b> (질소-인산-칼리), 뒤에 붙은 것 = +Mg(고토), +B(붕소) · <span style="color:var(--sub)">PPT 외 참고: 실제 포대는 인산 P₂O₅, 칼리 K₂O 기준으로 표기</span></div>
+ <button class="btn" id="go">🧾 포대 읽기 시작 (${BAGS.length}개)</button>
+ <div class="lbl">외울 것</div><div class="card" style="font-size:15px">복합비료 = 3요소 중 <b>2성분 이상</b> / 단비 = 1성분만<br>고농도 복합비료 = 3요소 합 <b>30% 이상</b> / 저농도 = 30% 미만<br>보증성분 = 주성분의 <b>최소량을 %</b>로 표시 / 고형비료 = 이탄 + 직경 <b>3mm↑</b></div>`;
+ $('#go').onclick=()=>{B={l:BAGS.slice(0,2).concat(shuf(BAGS.slice(2))),i:0,st:0,a:{}};bagDraw();};}
+function bagDraw(){if(B.i>=B.l.length){m.innerHTML=`<div class="card" style="text-align:center"><div class="big">끝! 🎉</div><p>${B.l.length}개 포대를 읽었습니다.</p></div><button class="btn" id="b">처음으로</button>`;$('#b').onclick=bagHome;return;}
+ const b=B.l[B.i],opts=B.opts||(B.opts=shuf([b.q2[1],...b.q2[2]]));
+ let h=`<div class="qtop"><span>비료 포대 읽기</span><span>${B.i+1} / ${B.l.length}</span></div>
+ <div class="bagwrap">${b.photo?`<img src="img/${b.photo}" alt="비료 포대 사진">`:bagSVG(b.draw)}</div><div class="src">${esc(b.src)}</div>`;
+ if(b.micro){h+=`<div class="qq">포대 아래 "비료수입업자 보증표"에서 보증성분량을 읽어 보세요</div><div class="grid" style="grid-template-columns:1fr 1fr"><div><label>수용성 철 (%)</label><input id="fe" inputmode="decimal" value="${esc(B.a.fe||'')}"></div><div><label>수용성 몰리브덴 (%)</label><input id="mo" inputmode="decimal" value="${esc(B.a.mo||'')}"></div></div>`;}
+ else{h+=`<div class="qq">포대의 숫자를 읽어 보세요 (%)</div><div class="grid">${['N','P','K'].map(k=>`<div><label>${k==='N'?'질소 N':k==='P'?'인산 P':'칼리 K'}</label><input id="i${k}" inputmode="decimal" value="${esc(B.a[k]||'')}"></div>`).join('')}${(b.extra||[]).map((x,j)=>`<div><label>${x[0]}</label><input id="x${j}" inputmode="decimal" value="${esc(B.a['x'+j]||'')}"></div>`).join('')}</div>
+ <div class="lbl">주성분에 의한 분류</div><div class="chips" id="ty">${['복합','단비'].map(k=>`<button class="chip ${B.a.ty===k?'on':''}" data-k="${k}">${k}${k==='복합'?'비료':''}</button>`).join('')}</div>
+ ${b.type==='복합'?`<div class="lbl">성분함량: 3요소 합계는? → 고농도/저농도</div><div class="chips" id="co">${['고농도','저농도'].map(k=>`<button class="chip ${B.a.co===k?'on':''}" data-k="${k}">${k} 복합비료</button>`).join('')}</div>`:''}`;}
+ h+=`<div class="lbl">${esc(b.q2[0])}</div><div class="chips" id="q2" style="flex-direction:column">${opts.map(o=>`<button class="chip ${B.a.q2===o?'on':''}" data-k="${esc(o)}" style="text-align:left;font-weight:600">${esc(o)}</button>`).join('')}</div>`;
+ if(!B.st)h+=`<button class="btn" id="chk">✅ 채점</button>`;
+ else{const sum=(b.N||0)+(b.P||0)+(b.K||0);h+=`<div class="exp"><b class="h">📄 정답</b>${b.micro?`수용성 철 <b>${b.fe}%</b> · 수용성 몰리브덴 <b>${b.mo}%</b>`:`<b>${b.N}-${b.P}-${b.K}</b> = 질소 ${b.N}% · 인산 ${b.P}% · 칼리 ${b.K}%${(b.extra||[]).map(x=>` · ${x[0]} ${x[1]}%`).join('')}<br>${b.type==='복합'?`2성분 이상 → <b>복합비료</b> / 3요소 합 ${b.N}+${b.P}+${b.K} = <b>${sum}%</b> → <b>${b.conc} 복합비료</b>`:'1성분만 → <b>단비</b>'}`}<br>${esc(b.q2[0])} → <b>${esc(b.q2[1])}</b><br><span style="font-size:13.5px;color:#444">${esc(b.note)}</span></div><button class="btn" id="nx">${B.i+1<B.l.length?'다음 포대 →':'결과'}</button>`;}
+ h+=`<button class="btn sub" id="qx">그만</button>`;m.innerHTML=h;
+ m.querySelectorAll('input').forEach(el=>el.oninput=e=>B.a[el.id.replace(/^i/,'')]=e.target.value);
+ m.querySelectorAll('#ty .chip').forEach(x=>x.onclick=()=>{if(B.st)return;B.a.ty=x.dataset.k;bagDraw();});
+ m.querySelectorAll('#co .chip').forEach(x=>x.onclick=()=>{if(B.st)return;B.a.co=x.dataset.k;bagDraw();});
+ m.querySelectorAll('#q2 .chip').forEach(x=>x.onclick=()=>{if(B.st)return;B.a.q2=x.dataset.k;bagDraw();});
+ if(B.st){const num=(id,v)=>{const el=$('#'+id);if(el){el.classList.add(parseFloat(el.value)===v?'good':'bad');el.readOnly=true;}};
+  if(b.micro){num('fe',b.fe);num('mo',b.mo);}else{num('iN',b.N);num('iP',b.P);num('iK',b.K);(b.extra||[]).forEach((x,j)=>num('x'+j,x[1]));
+   m.querySelectorAll('#ty .chip').forEach(x=>{if(x.dataset.k===b.type)x.classList.add('ok');else if(x.dataset.k===B.a.ty)x.classList.add('no');});
+   m.querySelectorAll('#co .chip').forEach(x=>{if(x.dataset.k===b.conc)x.classList.add('ok');else if(x.dataset.k===B.a.co)x.classList.add('no');});}
+  m.querySelectorAll('#q2 .chip').forEach(x=>{if(x.dataset.k===b.q2[1])x.classList.add('ok');else if(x.dataset.k===B.a.q2)x.classList.add('no');});}
+ const c=$('#chk');if(c)c.onclick=()=>{B.st=1;bagDraw();};
+ const n=$('#nx');if(n)n.onclick=()=>{B.i++;B.st=0;B.a={};B.opts=null;bagDraw();scrollTo(0,0);};
+ $('#qx').onclick=bagHome;}
+
+// ── 서술형
+let C=null;
+function esHome(){m.innerHTML=`<div class="note">✍️ 교수님이 나온다고 짚은 서술형 + 칠판·필기 「시험」 표시 문제입니다. 직접 써 보고 → 키워드 → 정답(PPT 원문) 순서로 확인하세요.</div>
+ <button class="btn" id="go">✍️ 한 문제씩 연습 (${ES.length}문제)</button>
+ <div class="lbl">전체 보기</div>${ES.map(c=>`<details><summary>${esc(c.q)}</summary><div style="padding:0 14px 12px">${c.k.map(x=>`<span class="kwc">${esc(x)}</span>`).join('')}<div style="margin-top:8px">${esc(c.a)}</div></div></details>`).join('')}`;
+ $('#go').onclick=()=>{C={l:ES.slice(),i:0,st:0,d:''};esDraw();};}
+function esDraw(){if(C.i>=C.l.length){m.innerHTML=`<div class="card" style="text-align:center"><div class="big">끝! 🎉</div></div><button class="btn" id="b">처음으로</button>`;$('#b').onclick=esHome;return;}
+ const c=C.l[C.i];
+ m.innerHTML=`<div class="qtop"><span>서술형</span><span>${C.i+1} / ${C.l.length}</span></div><div class="qq">${esc(c.q)}</div>
+ <textarea id="ta" rows="6" placeholder="여기에 답을 써 보세요">${esc(C.d)}</textarea>
+ ${C.st>=1?`<div class="exp"><b class="h">🔑 꼭 넣을 키워드</b>${c.k.map(x=>`<span class="kwc">${esc(x)}</span>`).join('')}</div>`:''}
+ ${C.st>=2?`<div class="exp"><b class="h">📄 정답 (PPT 원문)</b>${esc(c.a)}</div>`:''}
+ <button class="btn" id="nx">${C.st===0?'🔑 키워드 보기':C.st===1?'📄 정답 보기':(C.i+1<C.l.length?'다음 문제 →':'끝')}</button><button class="btn sub" id="qx">그만</button>`;
+ $('#ta').oninput=e=>C.d=e.target.value;
+ $('#nx').onclick=()=>{if(C.st<2){C.st++;esDraw();}else{C.i++;C.st=0;C.d='';esDraw();scrollTo(0,0);}};
+ $('#qx').onclick=esHome;}
+tab(['ph','bag','es'].includes(S.t)?S.t:'ph');
+</script>
+</body>
+</html>
